@@ -1,6 +1,6 @@
 # API v2 (beta)
 
-The client covers all 156 operations in [OpenAPI revision fdb05a7](https://github.com/getlago/lago-openapi/blob/fdb05a70dea2c243467b0dd886416d38a2159e8f/openapi-v2.yaml).
+The client covers all 156 operations in [OpenAPI revision a63d2a8](https://github.com/getlago/lago-openapi/blob/a63d2a81b6302d2539b64acec9dc94b1f57e1af0/openapi-v2.yaml).
 The v2 types cover all 188 schemas. The existing top-level `LagoClient` continues to use API v1.
 
 ## Configure the client
