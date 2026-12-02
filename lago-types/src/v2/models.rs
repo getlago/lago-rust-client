@@ -1,4 +1,4 @@
-// Types from Lago OpenAPI fdb05a70dea2c243467b0dd886416d38a2159e8f.
+// Types from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0.
 
 use super::Optional;
 use serde::{Deserialize, Serialize};

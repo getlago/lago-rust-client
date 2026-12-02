@@ -7,7 +7,7 @@ mod optional;
 pub use optional::Optional;
 
 /// OpenAPI revision used for the v2 models.
-pub const OPENAPI_REVISION: &str = "fdb05a70dea2c243467b0dd886416d38a2159e8f";
+pub const OPENAPI_REVISION: &str = "a63d2a81b6302d2539b64acec9dc94b1f57e1af0";
 
 fn required_nullable<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
