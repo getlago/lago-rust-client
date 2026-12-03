@@ -132,6 +132,7 @@ The existing rate-limit callback is called after successful responses with rate-
 Merge and publish `lago-types` 0.1.26 first. Then merge and release `lago-client` 0.1.27.
 The client dependency includes a local path for workspace builds and a version for crates.io.
 Publishing checks require the types release to exist in the registry.
+CI runs workspace checks on stacked PRs. The client publish dry run runs when the PR targets `main`, after the types release is available.
 
 ## Tests
 
