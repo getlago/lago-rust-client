@@ -153,7 +153,7 @@ async fn non_json_errors_and_invalid_success_json_remain_distinguishable() {
         .await;
     assert!(matches!(
         client.taxes().get("vat", None).await.unwrap_err(),
-        Error::Serialization(_)
+        Error::ResponseDecode { .. }
     ));
     mock.assert_async().await;
 }
@@ -215,7 +215,7 @@ async fn configured_retries_keep_the_body_and_stop_at_the_limit() {
             .match_body(Matcher::Json(json!({"tax":{"description":null}})))
             .with_status(status)
             .with_header("x-ratelimit-reset", "0")
-            .expect(2)
+            .expect(if status == 429 { 2 } else { 1 })
             .create_async()
             .await;
         let config = Config::builder()
@@ -272,5 +272,86 @@ async fn rate_limit_callbacks_receive_headers_and_cannot_break_requests() {
         .on_rate_limit_info(Arc::new(|_| panic!("observer failed")))
         .build();
     Client::new(config).taxes().get("vat", None).await.unwrap();
+    mock.assert_async().await;
+}
+
+#[tokio::test]
+async fn pending_downloads_return_none_and_completed_downloads_return_the_record() {
+    let mut server = mockito::Server::new_async().await;
+    let client = Client::new(configuration(&server.url()));
+    for (resource, action) in [
+        ("invoices", "download_pdf"),
+        ("credit_notes", "download_pdf"),
+        ("credit_notes", "download_xml"),
+    ] {
+        let mock = server
+            .mock(
+                "POST",
+                format!("/api/v2/{resource}/record-1/{action}").as_str(),
+            )
+            .with_status(202)
+            .create_async()
+            .await;
+        let empty = match (resource, action) {
+            ("invoices", _) => client
+                .invoices()
+                .download_pdf("record-1", None)
+                .await
+                .unwrap()
+                .is_none(),
+            (_, "download_pdf") => client
+                .credit_notes()
+                .download_pdf("record-1", None)
+                .await
+                .unwrap()
+                .is_none(),
+            _ => client
+                .credit_notes()
+                .download_xml("record-1", None)
+                .await
+                .unwrap()
+                .is_none(),
+        };
+        assert!(empty);
+        mock.assert_async().await;
+    }
+    let mock = server
+        .mock("POST", "/api/v2/invoices/record-1/download_pdf")
+        .with_body(sample("Invoice"))
+        .create_async()
+        .await;
+    assert!(
+        client
+            .invoices()
+            .download_pdf("record-1", None)
+            .await
+            .unwrap()
+            .is_some()
+    );
+    mock.assert_async().await;
+}
+
+#[tokio::test]
+async fn decoding_errors_keep_http_context() {
+    let mut server = mockito::Server::new_async().await;
+    let mock = server
+        .mock("POST", "/api/v2/taxes")
+        .with_body("not JSON")
+        .with_header("x-request-id", "request-1")
+        .expect(1)
+        .create_async()
+        .await;
+    let error = Client::new(configuration(&server.url()))
+        .taxes()
+        .create(&models::TaxCreate::default(), None)
+        .await
+        .unwrap_err();
+    let Error::ResponseDecode { response, source } = error else {
+        panic!("expected decoding error")
+    };
+    assert_eq!(response.status, 200);
+    assert_eq!(response.body, "not JSON");
+    assert_eq!(response.headers["x-request-id"], "request-1");
+    assert!(source.is_syntax());
     mock.assert_async().await;
 }

@@ -115,8 +115,8 @@ impl CreditNote<'_> {
         &self,
         lago_id: &str,
         options: Option<&Query>,
-    ) -> Result<models::CreditNoteObject> {
-        let response: models::CreditNote = self
+    ) -> Result<Option<models::CreditNoteObject>> {
+        let response: Option<models::CreditNote> = self
             .client
             .request(
                 "POST",
@@ -126,7 +126,7 @@ impl CreditNote<'_> {
                 None,
             )
             .await?;
-        Ok(*response.credit_note)
+        Ok(response.map(|response| *response.credit_note))
     }
 
     /// Calls POST /credit_notes/{lago_id}/download_xml.
@@ -134,8 +134,8 @@ impl CreditNote<'_> {
         &self,
         lago_id: &str,
         options: Option<&Query>,
-    ) -> Result<models::CreditNoteObject> {
-        let response: models::CreditNote = self
+    ) -> Result<Option<models::CreditNoteObject>> {
+        let response: Option<models::CreditNote> = self
             .client
             .request(
                 "POST",
@@ -145,7 +145,7 @@ impl CreditNote<'_> {
                 None,
             )
             .await?;
-        Ok(*response.credit_note)
+        Ok(response.map(|response| *response.credit_note))
     }
 
     /// Calls POST /credit_notes/{lago_id}/resend_email.

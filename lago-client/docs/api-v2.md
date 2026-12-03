@@ -98,7 +98,7 @@ let phases = client.contract_rate_phases("contract-123", "storage-rates").get_al
 Pass parent identifiers when obtaining a nested resource, then pass the child identifier to its methods.
 Identifiers are encoded as individual URL path segments. Empty identifiers and literal `.` or `..` segments are rejected.
 `plans()` and `catalog_plans()` are aliases. Query options also support webhook signing-key expansions.
-Methods with empty success bodies return `()`.
+Methods with empty success bodies return `()`. Download methods return `None` when the file is still being generated (HTTP 202), and `Some(record)` when it is available.
 
 ## Errors and retries
 
@@ -120,10 +120,10 @@ match client.contracts().get("contract-123", None).await {
 ```
 
 HTTP errors retain their status, headers, URL, body, and parsed v2 error details.
-Rate-limit responses use `Error::RateLimit`. Transport and JSON errors remain separate.
+Rate-limit responses use `Error::RateLimit`. A successful response that cannot be decoded returns `Error::ResponseDecode`, retaining HTTP context and the parsing error. Request serialization errors use `Error::Serialization`.
 
 Retries are off by default, matching the existing configuration. Enable them with `RetryConfig`.
-The client retries transport failures, HTTP 429, and HTTP 5xx within the configured retry limit.
+The client retries HTTP 429 for all methods. Transport failures and HTTP 5xx are retried only for GET requests.
 The rate-limit reset header takes priority over backoff. Delays are capped at 20 seconds.
 The existing rate-limit callback is called after successful responses with rate-limit headers.
 

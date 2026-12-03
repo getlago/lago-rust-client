@@ -101,7 +101,11 @@ impl Client {
             }
             let response = match request.send().await {
                 Ok(response) => response,
-                Err(_) if retry.mode() != &RetryMode::Off && attempt < *retry.max_attempts() => {
+                Err(_)
+                    if method == Method::GET
+                        && retry.mode() != &RetryMode::Off
+                        && attempt < *retry.max_attempts() =>
+                {
                     attempt += 1;
                     tokio::time::sleep(
                         retry
@@ -121,13 +125,23 @@ impl Client {
                     "null"
                 } else {
                     &text
+                })
+                .map_err(|source| Error::ResponseDecode {
+                    response: Box::new(HttpError {
+                        status: status.as_u16(),
+                        url: url.to_string(),
+                        headers: headers.clone(),
+                        body: text.clone(),
+                        error: None,
+                    }),
+                    source,
                 })?;
                 self.notify(&headers, method.as_str(), url.as_str());
                 return Ok(result);
             }
             if retry.mode() != &RetryMode::Off
                 && attempt < *retry.max_attempts()
-                && (status.as_u16() == 429 || status.is_server_error())
+                && (status.as_u16() == 429 || (method == Method::GET && status.is_server_error()))
             {
                 attempt += 1;
                 let delay = if status.as_u16() == 429 {

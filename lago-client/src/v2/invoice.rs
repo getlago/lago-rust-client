@@ -135,8 +135,8 @@ impl Invoice<'_> {
         &self,
         lago_id: &str,
         options: Option<&Query>,
-    ) -> Result<models::InvoiceObject> {
-        let response: models::Invoice = self
+    ) -> Result<Option<models::InvoiceObject>> {
+        let response: Option<models::Invoice> = self
             .client
             .request(
                 "POST",
@@ -146,7 +146,7 @@ impl Invoice<'_> {
                 None,
             )
             .await?;
-        Ok(*response.invoice)
+        Ok(response.map(|response| *response.invoice))
     }
 
     /// Calls POST /invoices/{lago_id}/resend_email.
