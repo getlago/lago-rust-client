@@ -96,6 +96,8 @@ pub struct Fee {
     pub units: String,
     /// Precise unit amount as string
     pub precise_unit_amount: Option<String>,
+    /// Progressive billing credit applied to the fee in cents; null on fees created before it was recorded
+    pub progressive_billing_credit_amount_cents: Option<i64>,
     /// Total aggregated units
     pub total_aggregated_units: Option<String>,
     /// Number of events that contributed to this fee
