@@ -1,4 +1,4 @@
-// Operations from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0.
+// Operations from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3.
 use super::{Client, Query};
 use lago_types::v2::{error::Result, models};
 
