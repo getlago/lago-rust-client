@@ -355,3 +355,30 @@ async fn decoding_errors_keep_http_context() {
     assert!(source.is_syntax());
     mock.assert_async().await;
 }
+
+#[tokio::test]
+async fn get_requests_still_retry_transient_server_errors() {
+    let mut server = mockito::Server::new_async().await;
+    let mock = server
+        .mock("GET", "/api/v2/taxes/vat")
+        .with_status(500)
+        .expect(2)
+        .create_async()
+        .await;
+    let config = Config::builder()
+        .credentials(Credentials::new("test-key"))
+        .region(Region::Custom(server.url()))
+        .retry_config(
+            RetryConfig::builder()
+                .mode(RetryMode::Standard)
+                .max_attempts(1)
+                .initial_delay(Duration::ZERO)
+                .build(),
+        )
+        .build();
+    assert!(matches!(
+        Client::new(config).taxes().get("vat", None).await,
+        Err(Error::Api(_))
+    ));
+    mock.assert_async().await;
+}
