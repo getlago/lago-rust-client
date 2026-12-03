@@ -5,7 +5,7 @@ use serde_json::Value;
 fn all_openapi_schema_samples_round_trip() {
     let samples: std::collections::BTreeMap<String, Value> =
         serde_json::from_str(include_str!("v2/schema_samples.json")).unwrap();
-    assert_eq!(samples.len(), 188);
+    assert_eq!(samples.len(), 241);
     let parsed: TaxObject =
         serde_json::from_value(samples["TaxObject"].clone()).expect("TaxObject");
     assert_eq!(
@@ -612,6 +612,14 @@ fn all_openapi_schema_samples_round_trip() {
         normalize(serde_json::to_value(parsed).unwrap()),
         normalize(samples["ContractUpdateInput"].clone()),
         "ContractUpdateInput"
+    );
+    let parsed: RateCardUsageSegmentObject =
+        serde_json::from_value(samples["RateCardUsageSegmentObject"].clone())
+            .expect("RateCardUsageSegmentObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["RateCardUsageSegmentObject"].clone()),
+        "RateCardUsageSegmentObject"
     );
     let parsed: RateCardUsageObject =
         serde_json::from_value(samples["RateCardUsageObject"].clone())
@@ -1411,6 +1419,409 @@ fn all_openapi_schema_samples_round_trip() {
         normalize(serde_json::to_value(parsed).unwrap()),
         normalize(samples["WebhookEndpointUpdateInput"].clone()),
         "WebhookEndpointUpdateInput"
+    );
+    let parsed: FeaturePrivilegeObject =
+        serde_json::from_value(samples["FeaturePrivilegeObject"].clone())
+            .expect("FeaturePrivilegeObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilegeObject"].clone()),
+        "FeaturePrivilegeObject"
+    );
+    let parsed: FeatureObject =
+        serde_json::from_value(samples["FeatureObject"].clone()).expect("FeatureObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeatureObject"].clone()),
+        "FeatureObject"
+    );
+    let parsed: FeaturesPaginated =
+        serde_json::from_value(samples["FeaturesPaginated"].clone()).expect("FeaturesPaginated");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturesPaginated"].clone()),
+        "FeaturesPaginated"
+    );
+    let parsed: FeaturePrivilegeBaseInput =
+        serde_json::from_value(samples["FeaturePrivilegeBaseInput"].clone())
+            .expect("FeaturePrivilegeBaseInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilegeBaseInput"].clone()),
+        "FeaturePrivilegeBaseInput"
+    );
+    let parsed: FeatureCreateInput =
+        serde_json::from_value(samples["FeatureCreateInput"].clone()).expect("FeatureCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeatureCreateInput"].clone()),
+        "FeatureCreateInput"
+    );
+    let parsed: Feature = serde_json::from_value(samples["Feature"].clone()).expect("Feature");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["Feature"].clone()),
+        "Feature"
+    );
+    let parsed: FeatureUpdateInput =
+        serde_json::from_value(samples["FeatureUpdateInput"].clone()).expect("FeatureUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeatureUpdateInput"].clone()),
+        "FeatureUpdateInput"
+    );
+    let parsed: FeaturePrivilegesCollection =
+        serde_json::from_value(samples["FeaturePrivilegesCollection"].clone())
+            .expect("FeaturePrivilegesCollection");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilegesCollection"].clone()),
+        "FeaturePrivilegesCollection"
+    );
+    let parsed: FeaturePrivilegeCreateInput =
+        serde_json::from_value(samples["FeaturePrivilegeCreateInput"].clone())
+            .expect("FeaturePrivilegeCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilegeCreateInput"].clone()),
+        "FeaturePrivilegeCreateInput"
+    );
+    let parsed: FeaturePrivilege =
+        serde_json::from_value(samples["FeaturePrivilege"].clone()).expect("FeaturePrivilege");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilege"].clone()),
+        "FeaturePrivilege"
+    );
+    let parsed: FeaturePrivilegeUpdateInput =
+        serde_json::from_value(samples["FeaturePrivilegeUpdateInput"].clone())
+            .expect("FeaturePrivilegeUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["FeaturePrivilegeUpdateInput"].clone()),
+        "FeaturePrivilegeUpdateInput"
+    );
+    let parsed: CatalogWalletSelectorObject =
+        serde_json::from_value(samples["CatalogWalletSelectorObject"].clone())
+            .expect("CatalogWalletSelectorObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletSelectorObject"].clone()),
+        "CatalogWalletSelectorObject"
+    );
+    let parsed: CatalogWalletAppliesToObject =
+        serde_json::from_value(samples["CatalogWalletAppliesToObject"].clone())
+            .expect("CatalogWalletAppliesToObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAppliesToObject"].clone()),
+        "CatalogWalletAppliesToObject"
+    );
+    let parsed: PlanWalletObject =
+        serde_json::from_value(samples["PlanWalletObject"].clone()).expect("PlanWalletObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanWalletObject"].clone()),
+        "PlanWalletObject"
+    );
+    let parsed: PlanWalletsPaginated =
+        serde_json::from_value(samples["PlanWalletsPaginated"].clone())
+            .expect("PlanWalletsPaginated");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanWalletsPaginated"].clone()),
+        "PlanWalletsPaginated"
+    );
+    let parsed: CatalogWalletSelectorInput =
+        serde_json::from_value(samples["CatalogWalletSelectorInput"].clone())
+            .expect("CatalogWalletSelectorInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletSelectorInput"].clone()),
+        "CatalogWalletSelectorInput"
+    );
+    let parsed: CatalogWalletAppliesToInput =
+        serde_json::from_value(samples["CatalogWalletAppliesToInput"].clone())
+            .expect("CatalogWalletAppliesToInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAppliesToInput"].clone()),
+        "CatalogWalletAppliesToInput"
+    );
+    let parsed: PlanWalletCreateInput =
+        serde_json::from_value(samples["PlanWalletCreateInput"].clone())
+            .expect("PlanWalletCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanWalletCreateInput"].clone()),
+        "PlanWalletCreateInput"
+    );
+    let parsed: PlanWallet =
+        serde_json::from_value(samples["PlanWallet"].clone()).expect("PlanWallet");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanWallet"].clone()),
+        "PlanWallet"
+    );
+    let parsed: PlanWalletUpdateInput =
+        serde_json::from_value(samples["PlanWalletUpdateInput"].clone())
+            .expect("PlanWalletUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanWalletUpdateInput"].clone()),
+        "PlanWalletUpdateInput"
+    );
+    let parsed: ContractWalletObject =
+        serde_json::from_value(samples["ContractWalletObject"].clone())
+            .expect("ContractWalletObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletObject"].clone()),
+        "ContractWalletObject"
+    );
+    let parsed: ContractWalletsPaginated =
+        serde_json::from_value(samples["ContractWalletsPaginated"].clone())
+            .expect("ContractWalletsPaginated");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletsPaginated"].clone()),
+        "ContractWalletsPaginated"
+    );
+    let parsed: ContractWalletCreateInput =
+        serde_json::from_value(samples["ContractWalletCreateInput"].clone())
+            .expect("ContractWalletCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletCreateInput"].clone()),
+        "ContractWalletCreateInput"
+    );
+    let parsed: ContractWallet =
+        serde_json::from_value(samples["ContractWallet"].clone()).expect("ContractWallet");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWallet"].clone()),
+        "ContractWallet"
+    );
+    let parsed: ContractWalletUpdateInput =
+        serde_json::from_value(samples["ContractWalletUpdateInput"].clone())
+            .expect("ContractWalletUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletUpdateInput"].clone()),
+        "ContractWalletUpdateInput"
+    );
+    let parsed: ContractWalletTransactionObject =
+        serde_json::from_value(samples["ContractWalletTransactionObject"].clone())
+            .expect("ContractWalletTransactionObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletTransactionObject"].clone()),
+        "ContractWalletTransactionObject"
+    );
+    let parsed: ContractWalletTransactionsPaginated =
+        serde_json::from_value(samples["ContractWalletTransactionsPaginated"].clone())
+            .expect("ContractWalletTransactionsPaginated");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletTransactionsPaginated"].clone()),
+        "ContractWalletTransactionsPaginated"
+    );
+    let parsed: ContractWalletTransaction =
+        serde_json::from_value(samples["ContractWalletTransaction"].clone())
+            .expect("ContractWalletTransaction");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractWalletTransaction"].clone()),
+        "ContractWalletTransaction"
+    );
+    let parsed: AlertThresholdObject =
+        serde_json::from_value(samples["AlertThresholdObject"].clone())
+            .expect("AlertThresholdObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["AlertThresholdObject"].clone()),
+        "AlertThresholdObject"
+    );
+    let parsed: CatalogWalletAlertObject =
+        serde_json::from_value(samples["CatalogWalletAlertObject"].clone())
+            .expect("CatalogWalletAlertObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlertObject"].clone()),
+        "CatalogWalletAlertObject"
+    );
+    let parsed: CatalogWalletAlertsCollection =
+        serde_json::from_value(samples["CatalogWalletAlertsCollection"].clone())
+            .expect("CatalogWalletAlertsCollection");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlertsCollection"].clone()),
+        "CatalogWalletAlertsCollection"
+    );
+    let parsed: CatalogWalletAlertThresholdInput =
+        serde_json::from_value(samples["CatalogWalletAlertThresholdInput"].clone())
+            .expect("CatalogWalletAlertThresholdInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlertThresholdInput"].clone()),
+        "CatalogWalletAlertThresholdInput"
+    );
+    let parsed: CatalogWalletAlertCreateInput =
+        serde_json::from_value(samples["CatalogWalletAlertCreateInput"].clone())
+            .expect("CatalogWalletAlertCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlertCreateInput"].clone()),
+        "CatalogWalletAlertCreateInput"
+    );
+    let parsed: CatalogWalletAlert =
+        serde_json::from_value(samples["CatalogWalletAlert"].clone()).expect("CatalogWalletAlert");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlert"].clone()),
+        "CatalogWalletAlert"
+    );
+    let parsed: CatalogWalletAlertUpdateInput =
+        serde_json::from_value(samples["CatalogWalletAlertUpdateInput"].clone())
+            .expect("CatalogWalletAlertUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["CatalogWalletAlertUpdateInput"].clone()),
+        "CatalogWalletAlertUpdateInput"
+    );
+    let parsed: ContractAlertScopeObject =
+        serde_json::from_value(samples["ContractAlertScopeObject"].clone())
+            .expect("ContractAlertScopeObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertScopeObject"].clone()),
+        "ContractAlertScopeObject"
+    );
+    let parsed: ContractAlertObject =
+        serde_json::from_value(samples["ContractAlertObject"].clone())
+            .expect("ContractAlertObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertObject"].clone()),
+        "ContractAlertObject"
+    );
+    let parsed: ContractAlertsPaginated =
+        serde_json::from_value(samples["ContractAlertsPaginated"].clone())
+            .expect("ContractAlertsPaginated");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertsPaginated"].clone()),
+        "ContractAlertsPaginated"
+    );
+    let parsed: ContractAlertScopeInput =
+        serde_json::from_value(samples["ContractAlertScopeInput"].clone())
+            .expect("ContractAlertScopeInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertScopeInput"].clone()),
+        "ContractAlertScopeInput"
+    );
+    let parsed: AlertThresholdInput =
+        serde_json::from_value(samples["AlertThresholdInput"].clone())
+            .expect("AlertThresholdInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["AlertThresholdInput"].clone()),
+        "AlertThresholdInput"
+    );
+    let parsed: ContractAlertCreateInput =
+        serde_json::from_value(samples["ContractAlertCreateInput"].clone())
+            .expect("ContractAlertCreateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertCreateInput"].clone()),
+        "ContractAlertCreateInput"
+    );
+    let parsed: ContractAlert =
+        serde_json::from_value(samples["ContractAlert"].clone()).expect("ContractAlert");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlert"].clone()),
+        "ContractAlert"
+    );
+    let parsed: ContractAlertUpdateInput =
+        serde_json::from_value(samples["ContractAlertUpdateInput"].clone())
+            .expect("ContractAlertUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractAlertUpdateInput"].clone()),
+        "ContractAlertUpdateInput"
+    );
+    let parsed: PlanEntitlementValueObject =
+        serde_json::from_value(samples["PlanEntitlementValueObject"].clone())
+            .expect("PlanEntitlementValueObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanEntitlementValueObject"].clone()),
+        "PlanEntitlementValueObject"
+    );
+    let parsed: PlanEntitlementObject =
+        serde_json::from_value(samples["PlanEntitlementObject"].clone())
+            .expect("PlanEntitlementObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanEntitlementObject"].clone()),
+        "PlanEntitlementObject"
+    );
+    let parsed: PlanEntitlementsCollection =
+        serde_json::from_value(samples["PlanEntitlementsCollection"].clone())
+            .expect("PlanEntitlementsCollection");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanEntitlementsCollection"].clone()),
+        "PlanEntitlementsCollection"
+    );
+    let parsed: EntitlementsUpdateInput =
+        serde_json::from_value(samples["EntitlementsUpdateInput"].clone())
+            .expect("EntitlementsUpdateInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["EntitlementsUpdateInput"].clone()),
+        "EntitlementsUpdateInput"
+    );
+    let parsed: PlanEntitlement =
+        serde_json::from_value(samples["PlanEntitlement"].clone()).expect("PlanEntitlement");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanEntitlement"].clone()),
+        "PlanEntitlement"
+    );
+    let parsed: ContractEntitlementValueObject =
+        serde_json::from_value(samples["ContractEntitlementValueObject"].clone())
+            .expect("ContractEntitlementValueObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractEntitlementValueObject"].clone()),
+        "ContractEntitlementValueObject"
+    );
+    let parsed: ContractEntitlementObject =
+        serde_json::from_value(samples["ContractEntitlementObject"].clone())
+            .expect("ContractEntitlementObject");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractEntitlementObject"].clone()),
+        "ContractEntitlementObject"
+    );
+    let parsed: ContractEntitlementsCollection =
+        serde_json::from_value(samples["ContractEntitlementsCollection"].clone())
+            .expect("ContractEntitlementsCollection");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractEntitlementsCollection"].clone()),
+        "ContractEntitlementsCollection"
+    );
+    let parsed: ContractEntitlement =
+        serde_json::from_value(samples["ContractEntitlement"].clone())
+            .expect("ContractEntitlement");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractEntitlement"].clone()),
+        "ContractEntitlement"
     );
 }
 

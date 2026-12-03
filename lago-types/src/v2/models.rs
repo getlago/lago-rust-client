@@ -1,4 +1,4 @@
-// Types from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0.
+// Types from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3.
 
 use super::Optional;
 use serde::{Deserialize, Serialize};
@@ -462,6 +462,8 @@ pub struct ContractAppliedRateCardCreate {
     pub rate_phases: Optional<Vec<ContractAppliedRateCardCreateRatePhasesItem>>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub billing_scope: Optional<ContractAppliedRateCardCreateBillingScope>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -477,11 +479,31 @@ pub struct ContractAppliedRateCardCreateRatePhasesItem {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAppliedRateCardCreateBillingScope {
+    #[default]
+    #[serde(rename = "cycle")]
+    Cycle,
+    #[serde(rename = "segment")]
+    Segment,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractAppliedRateCardUpdate {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub units: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub billing_scope: Optional<ContractAppliedRateCardUpdateBillingScope>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAppliedRateCardUpdateBillingScope {
+    #[default]
+    #[serde(rename = "cycle")]
+    Cycle,
+    #[serde(rename = "segment")]
+    Segment,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -495,8 +517,6 @@ pub struct ContractCreate {
     pub plan_code: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub status: Optional<ContractCreateStatus>,
-    #[serde(default, skip_serializing_if = "Optional::is_unset")]
-    pub billing_time: Optional<ContractCreateBillingTime>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
@@ -519,15 +539,6 @@ pub enum ContractCreateStatus {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub enum ContractCreateBillingTime {
-    #[default]
-    #[serde(rename = "calendar")]
-    Calendar,
-    #[serde(rename = "anniversary")]
-    Anniversary,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractCreateInvoiceCustomSection {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub skip_invoice_custom_sections: Optional<bool>,
@@ -543,8 +554,6 @@ pub struct ContractUpdate {
     pub status: Optional<ContractUpdateStatus>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub plan_code: Optional<String>,
-    #[serde(default, skip_serializing_if = "Optional::is_unset")]
-    pub billing_time: Optional<ContractUpdateBillingTime>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
@@ -568,15 +577,6 @@ pub enum ContractUpdateStatus {
     Pending,
     #[serde(rename = "active")]
     Active,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub enum ContractUpdateBillingTime {
-    #[default]
-    #[serde(rename = "calendar")]
-    Calendar,
-    #[serde(rename = "anniversary")]
-    Anniversary,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1507,6 +1507,246 @@ impl Default for WebhookEndpointUpdateEventTypesItem {
     fn default() -> Self {
         Self::Variant1(Default::default())
     }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeatureCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub description: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub privileges: Optional<Vec<FeaturePrivilegeBaseInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeatureUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub description: Optional<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub value_type: Optional<FeaturePrivilegeCreateValueType>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub select_options: Optional<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum FeaturePrivilegeCreateValueType {
+    #[default]
+    #[serde(rename = "integer")]
+    Integer,
+    #[serde(rename = "string")]
+    String,
+    #[serde(rename = "boolean")]
+    Boolean,
+    #[serde(rename = "select")]
+    Select,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub select_options: Optional<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub invoice_display_name: Optional<String>,
+    pub currency: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_application: Optional<PlanWalletCreateTaxApplication>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub priority: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_min_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_max_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_codes: Optional<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub applies_to: Optional<Box<CatalogWalletAppliesToInput>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, Option<String>>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum PlanWalletCreateTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub code: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub invoice_display_name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub currency: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_application: Optional<PlanWalletUpdateTaxApplication>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub priority: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_min_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_max_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_codes: Optional<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub applies_to: Optional<Box<CatalogWalletAppliesToInput>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, Option<String>>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum PlanWalletUpdateTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub invoice_display_name: Optional<String>,
+    pub currency: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_application: Optional<ContractWalletCreateTaxApplication>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub priority: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_min_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_max_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_codes: Optional<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub applies_to: Optional<Box<CatalogWalletAppliesToInput>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, Option<String>>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletCreateTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub code: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub invoice_display_name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub currency: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_application: Optional<ContractWalletUpdateTaxApplication>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub priority: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_min_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub top_up_max_amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub tax_codes: Optional<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub applies_to: Optional<Box<CatalogWalletAppliesToInput>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, Option<String>>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletUpdateTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    pub alert_type: CatalogWalletAlertCreateAlertType,
+    pub thresholds: Vec<CatalogWalletAlertThresholdInput>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletAlertCreateAlertType {
+    #[default]
+    #[serde(rename = "balance")]
+    Balance,
+    #[serde(rename = "ongoing_balance")]
+    OngoingBalance,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub thresholds: Optional<Vec<CatalogWalletAlertThresholdInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertCreate {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    pub alert_type: ContractAlertCreateAlertType,
+    pub scope: Vec<ContractAlertScopeInput>,
+    pub thresholds: Vec<AlertThresholdInput>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertCreateAlertType {
+    #[default]
+    #[serde(rename = "usage_amount")]
+    UsageAmount,
+    #[serde(rename = "usage_units")]
+    UsageUnits,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertUpdate {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub thresholds: Optional<Vec<AlertThresholdInput>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2787,6 +3027,16 @@ pub struct ContractAppliedRateCardObject {
     pub updated_at: String,
     #[serde(deserialize_with = "super::required_nullable")]
     pub deleted_at: Option<String>,
+    pub billing_scope: ContractAppliedRateCardObjectBillingScope,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAppliedRateCardObjectBillingScope {
+    #[default]
+    #[serde(rename = "cycle")]
+    Cycle,
+    #[serde(rename = "segment")]
+    Segment,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2805,6 +3055,8 @@ pub struct ContractAppliedRateCardBaseInput {
     pub rate_phases: Optional<Vec<ContractAppliedRateCardBaseInputRatePhasesItem>>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub billing_scope: Optional<ContractAppliedRateCardBaseInputBillingScope>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2817,6 +3069,15 @@ pub struct ContractAppliedRateCardBaseInputRatePhasesItem {
     pub billing_interval_cycle_count: Optional<i64>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub rate_override: Optional<Box<RateOverrideInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAppliedRateCardBaseInputBillingScope {
+    #[default]
+    #[serde(rename = "cycle")]
+    Cycle,
+    #[serde(rename = "segment")]
+    Segment,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2980,7 +3241,6 @@ pub struct ContractObject {
     #[serde(deserialize_with = "super::required_nullable")]
     pub plan_code: Option<String>,
     pub status: ContractObjectStatus,
-    pub billing_time: ContractObjectBillingTime,
     pub consolidate_invoice: bool,
     #[serde(deserialize_with = "super::required_nullable")]
     pub purchase_order_number: Option<String>,
@@ -3025,15 +3285,6 @@ pub enum ContractObjectStatus {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub enum ContractObjectBillingTime {
-    #[default]
-    #[serde(rename = "calendar")]
-    Calendar,
-    #[serde(rename = "anniversary")]
-    Anniversary,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractsPaginated {
     pub contracts: Vec<ContractObject>,
     pub meta: Box<CursorPaginationMeta>,
@@ -3054,8 +3305,6 @@ pub struct ContractBaseInput {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub status: Optional<ContractBaseInputStatus>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
-    pub billing_time: Optional<ContractBaseInputBillingTime>,
-    #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub billing_anchor_date: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub started_at: Optional<String>,
@@ -3074,15 +3323,6 @@ pub enum ContractBaseInputStatus {
     #[default]
     #[serde(rename = "draft")]
     Draft,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub enum ContractBaseInputBillingTime {
-    #[default]
-    #[serde(rename = "calendar")]
-    Calendar,
-    #[serde(rename = "anniversary")]
-    Anniversary,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3109,6 +3349,38 @@ pub struct ContractUpdateInput {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct RateCardUsageSegmentObject {
+    pub rate_model: RateCardUsageSegmentObjectRateModel,
+    pub rate_properties: BTreeMap<String, serde_json::Value>,
+    pub units: String,
+    pub events_count: i64,
+    pub amount_cents: i64,
+    pub from_datetime: String,
+    pub to_datetime: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum RateCardUsageSegmentObjectRateModel {
+    #[default]
+    #[serde(rename = "standard")]
+    Standard,
+    #[serde(rename = "graduated")]
+    Graduated,
+    #[serde(rename = "package")]
+    Package,
+    #[serde(rename = "percentage")]
+    Percentage,
+    #[serde(rename = "volume")]
+    Volume,
+    #[serde(rename = "graduated_percentage")]
+    GraduatedPercentage,
+    #[serde(rename = "custom")]
+    Custom,
+    #[serde(rename = "dynamic")]
+    Dynamic,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct RateCardUsageObject {
     pub rate_card_code: String,
     pub rate_card_name: String,
@@ -3132,13 +3404,12 @@ pub struct RateCardUsageObject {
     #[serde(deserialize_with = "super::required_nullable")]
     pub rate_phase_name: Option<String>,
     pub rate_source: RateCardUsageObjectRateSource,
-    pub rate_model: RateCardUsageObjectRateModel,
-    pub rate_properties: BTreeMap<String, serde_json::Value>,
     pub units: String,
     pub events_count: i64,
     pub amount_cents: i64,
     pub from_datetime: String,
     pub to_datetime: String,
+    pub segments: Vec<RateCardUsageSegmentObject>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3166,27 +3437,6 @@ pub enum RateCardUsageObjectRateSource {
     Rate,
     #[serde(rename = "phase_override")]
     PhaseOverride,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub enum RateCardUsageObjectRateModel {
-    #[default]
-    #[serde(rename = "standard")]
-    Standard,
-    #[serde(rename = "graduated")]
-    Graduated,
-    #[serde(rename = "package")]
-    Package,
-    #[serde(rename = "percentage")]
-    Percentage,
-    #[serde(rename = "volume")]
-    Volume,
-    #[serde(rename = "graduated_percentage")]
-    GraduatedPercentage,
-    #[serde(rename = "custom")]
-    Custom,
-    #[serde(rename = "dynamic")]
-    Dynamic,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3304,6 +3554,8 @@ pub enum InvoiceObjectInvoiceType {
     OneOff,
     #[serde(rename = "progressive_billing")]
     ProgressiveBilling,
+    #[serde(rename = "credit_purchase")]
+    CreditPurchase,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3440,6 +3692,12 @@ pub struct FeeObject {
     pub contract: Optional<Box<ContractObject>>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub customer: Optional<Box<CustomerObject>>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub lago_wallet_id: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub wallet_code: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub lago_wallet_transaction_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3447,6 +3705,8 @@ pub enum FeeObjectFeeType {
     #[default]
     #[serde(rename = "product")]
     Product,
+    #[serde(rename = "credit_purchase")]
+    CreditPurchase,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4124,6 +4384,8 @@ pub enum IntegrationCustomerObjectType {
     Hubspot,
     #[serde(rename = "salesforce")]
     Salesforce,
+    #[serde(rename = "quickbooks")]
+    Quickbooks,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5308,6 +5570,18 @@ pub enum WebhookEventTypeEnum {
     WalletTransactionUpdated,
     #[serde(rename = "wallet_transaction.payment_failure")]
     WalletTransactionPaymentFailure,
+    #[serde(rename = "plan_entitlement.created")]
+    PlanEntitlementCreated,
+    #[serde(rename = "plan_entitlement.updated")]
+    PlanEntitlementUpdated,
+    #[serde(rename = "plan_entitlement.deleted")]
+    PlanEntitlementDeleted,
+    #[serde(rename = "contract_entitlement.created")]
+    ContractEntitlementCreated,
+    #[serde(rename = "contract_entitlement.updated")]
+    ContractEntitlementUpdated,
+    #[serde(rename = "contract_entitlement.deleted")]
+    ContractEntitlementDeleted,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5335,6 +5609,10 @@ pub struct WebhookEndpointObject {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub enum WebhookEndpointObjectSignatureAlgo {
     #[default]
+    #[serde(rename = "jwt")]
+    Jwt,
+    #[serde(rename = "hmac")]
+    Hmac,
     #[serde(rename = "standard_webhooks")]
     StandardWebhooks,
 }
@@ -5396,4 +5674,842 @@ pub struct WebhookEndpoint {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct WebhookEndpointUpdateInput {
     pub webhook_endpoint: WebhookEndpointUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeObject {
+    pub lago_id: String,
+    pub feature_code: String,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    pub value_type: FeaturePrivilegeObjectValueType,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub select_options: Option<Vec<String>>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum FeaturePrivilegeObjectValueType {
+    #[default]
+    #[serde(rename = "integer")]
+    Integer,
+    #[serde(rename = "string")]
+    String,
+    #[serde(rename = "boolean")]
+    Boolean,
+    #[serde(rename = "select")]
+    Select,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeatureObject {
+    pub lago_id: String,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub description: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub privileges: Optional<Vec<FeaturePrivilegeObject>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturesPaginated {
+    pub features: Vec<FeatureObject>,
+    pub meta: Box<CursorPaginationMeta>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeBaseInput {
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub name: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub value_type: Optional<FeaturePrivilegeBaseInputValueType>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub select_options: Optional<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum FeaturePrivilegeBaseInputValueType {
+    #[default]
+    #[serde(rename = "integer")]
+    Integer,
+    #[serde(rename = "string")]
+    String,
+    #[serde(rename = "boolean")]
+    Boolean,
+    #[serde(rename = "select")]
+    Select,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeatureCreateInput {
+    pub feature: FeatureCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Feature {
+    pub feature: Box<FeatureObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeatureUpdateInput {
+    pub feature: FeatureUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegesCollection {
+    pub privileges: Vec<FeaturePrivilegeObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeCreateInput {
+    pub privilege: FeaturePrivilegeCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilege {
+    pub privilege: Box<FeaturePrivilegeObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct FeaturePrivilegeUpdateInput {
+    pub privilege: FeaturePrivilegeUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletSelectorObjectVariant0 {
+    #[serde(rename = "type")]
+    pub type_: CatalogWalletSelectorObjectVariant0Type,
+    pub code: CatalogWalletSelectorObjectVariant0Code,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorObjectVariant0Type {
+    #[default]
+    #[serde(rename = "fee_type")]
+    FeeType,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorObjectVariant0Code {
+    #[default]
+    #[serde(rename = "fixed")]
+    Fixed,
+    #[serde(rename = "metered")]
+    Metered,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletSelectorObjectVariant1 {
+    #[serde(rename = "type")]
+    pub type_: CatalogWalletSelectorObjectVariant1Type,
+    pub code: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorObjectVariant1Type {
+    #[default]
+    #[serde(rename = "product_category")]
+    ProductCategory,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletSelectorObjectVariant2 {
+    #[serde(rename = "type")]
+    pub type_: CatalogWalletSelectorObjectVariant2Type,
+    pub code: String,
+    pub with_product_filters: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorObjectVariant2Type {
+    #[default]
+    #[serde(rename = "product")]
+    Product,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletSelectorObjectVariant3 {
+    #[serde(rename = "type")]
+    pub type_: CatalogWalletSelectorObjectVariant3Type,
+    pub code: String,
+    pub product_code: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorObjectVariant3Type {
+    #[default]
+    #[serde(rename = "product_filters")]
+    ProductFilters,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CatalogWalletSelectorObject {
+    Variant1(CatalogWalletSelectorObjectVariant0),
+    Variant2(CatalogWalletSelectorObjectVariant1),
+    Variant3(CatalogWalletSelectorObjectVariant2),
+    Variant4(CatalogWalletSelectorObjectVariant3),
+}
+impl Default for CatalogWalletSelectorObject {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAppliesToObject {
+    pub include: Vec<CatalogWalletSelectorObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletObject {
+    pub lago_id: String,
+    pub plan_code: String,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub invoice_display_name: Option<String>,
+    pub currency: String,
+    pub tax_application: PlanWalletObjectTaxApplication,
+    pub priority: i64,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub top_up_min_amount_cents: Option<i64>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub top_up_max_amount_cents: Option<i64>,
+    pub applies_to: Box<CatalogWalletAppliesToObject>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub taxes: Optional<Vec<TaxObject>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, serde_json::Value>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum PlanWalletObjectTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletsPaginated {
+    pub plan_wallets: Vec<PlanWalletObject>,
+    pub meta: Box<CursorPaginationMeta>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletSelectorInput {
+    #[serde(rename = "type")]
+    pub type_: CatalogWalletSelectorInputType,
+    pub code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub product_code: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub with_product_filters: Optional<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletSelectorInputType {
+    #[default]
+    #[serde(rename = "fee_type")]
+    FeeType,
+    #[serde(rename = "product_category")]
+    ProductCategory,
+    #[serde(rename = "product")]
+    Product,
+    #[serde(rename = "product_filters")]
+    ProductFilters,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAppliesToInput {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub include: Optional<Vec<CatalogWalletSelectorInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletCreateInput {
+    pub plan_wallet: PlanWalletCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWallet {
+    pub plan_wallet: Box<PlanWalletObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanWalletUpdateInput {
+    pub plan_wallet: PlanWalletUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletObject {
+    pub lago_id: String,
+    pub lago_contract_id: String,
+    pub external_contract_id: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub contract_code: Option<String>,
+    pub external_customer_id: String,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub invoice_display_name: Option<String>,
+    pub currency: String,
+    pub tax_application: ContractWalletObjectTaxApplication,
+    pub priority: i64,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub top_up_min_amount_cents: Option<i64>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub top_up_max_amount_cents: Option<i64>,
+    pub applies_to: Box<CatalogWalletAppliesToObject>,
+    pub balance_cents: i64,
+    pub ongoing_balance_cents: i64,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub last_ongoing_balance_sync_at: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub terminated_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub taxes: Optional<Vec<TaxObject>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub metadata: Optional<BTreeMap<String, serde_json::Value>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletObjectTaxApplication {
+    #[default]
+    #[serde(rename = "tax_on_consumption")]
+    TaxOnConsumption,
+    #[serde(rename = "tax_on_purchase")]
+    TaxOnPurchase,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletsPaginated {
+    pub contract_wallets: Vec<ContractWalletObject>,
+    pub meta: Box<CursorPaginationMeta>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletCreateInput {
+    pub contract_wallet: ContractWalletCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWallet {
+    pub contract_wallet: Box<ContractWalletObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletUpdateInput {
+    pub contract_wallet: ContractWalletUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletTransactionObject {
+    pub lago_id: String,
+    pub lago_wallet_id: String,
+    pub wallet_code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub lago_invoice_id: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub lago_credit_allocation_id: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub credit_allocation_code: Option<String>,
+    pub direction: ContractWalletTransactionObjectDirection,
+    pub status: ContractWalletTransactionObjectStatus,
+    pub reason: ContractWalletTransactionObjectReason,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub allocation_type: Option<ContractWalletTransactionObjectAllocationType>,
+    pub currency: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub purchase_amount_cents: Option<i64>,
+    pub credit_amount_cents: i64,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub remaining_credit_amount_cents: Option<i64>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub priority: Option<i64>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub settled_at: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub failed_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletTransactionObjectDirection {
+    #[default]
+    #[serde(rename = "inbound")]
+    Inbound,
+    #[serde(rename = "outbound")]
+    Outbound,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletTransactionObjectStatus {
+    #[default]
+    #[serde(rename = "pending")]
+    Pending,
+    #[serde(rename = "settled")]
+    Settled,
+    #[serde(rename = "failed")]
+    Failed,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletTransactionObjectReason {
+    #[default]
+    #[serde(rename = "top_up")]
+    TopUp,
+    #[serde(rename = "credit_allocation")]
+    CreditAllocation,
+    #[serde(rename = "invoice_void")]
+    InvoiceVoid,
+    #[serde(rename = "invoice_application")]
+    InvoiceApplication,
+    #[serde(rename = "void")]
+    Void,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractWalletTransactionObjectAllocationType {
+    #[default]
+    #[serde(rename = "billing_cycle")]
+    BillingCycle,
+    #[serde(rename = "ongoing_balance")]
+    OngoingBalance,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletTransactionsPaginated {
+    pub wallet_transactions: Vec<ContractWalletTransactionObject>,
+    pub meta: Box<CursorPaginationMeta>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractWalletTransaction {
+    pub wallet_transaction: Box<ContractWalletTransactionObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct AlertThresholdObject {
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub code: Option<String>,
+    pub value: String,
+    pub recurring: bool,
+    pub notify_on: Vec<AlertThresholdObjectNotifyOnItem>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum AlertThresholdObjectNotifyOnItem {
+    #[default]
+    #[serde(rename = "triggered")]
+    Triggered,
+    #[serde(rename = "resolved")]
+    Resolved,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertObject {
+    pub lago_id: String,
+    pub lago_wallet_id: String,
+    pub wallet_code: String,
+    pub currency: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub plan_code: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub lago_contract_id: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub external_contract_id: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub contract_code: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub external_customer_id: Option<String>,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    pub alert_type: CatalogWalletAlertObjectAlertType,
+    pub direction: CatalogWalletAlertObjectDirection,
+    pub thresholds: Vec<AlertThresholdObject>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub previous_value: Option<String>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub last_processed_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletAlertObjectAlertType {
+    #[default]
+    #[serde(rename = "balance")]
+    Balance,
+    #[serde(rename = "ongoing_balance")]
+    OngoingBalance,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletAlertObjectDirection {
+    #[default]
+    #[serde(rename = "decreasing")]
+    Decreasing,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertsCollection {
+    pub alerts: Vec<CatalogWalletAlertObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertThresholdInput {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub code: Optional<String>,
+    pub value: CatalogWalletAlertThresholdInputValue,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub recurring: Optional<bool>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub notify_on: Optional<Vec<CatalogWalletAlertThresholdInputNotifyOnItem>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CatalogWalletAlertThresholdInputValue {
+    Variant1(i64),
+    Variant2(String),
+}
+impl Default for CatalogWalletAlertThresholdInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum CatalogWalletAlertThresholdInputNotifyOnItem {
+    #[default]
+    #[serde(rename = "triggered")]
+    Triggered,
+    #[serde(rename = "resolved")]
+    Resolved,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertCreateInput {
+    pub alert: CatalogWalletAlertCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlert {
+    pub alert: Box<CatalogWalletAlertObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CatalogWalletAlertUpdateInput {
+    pub alert: CatalogWalletAlertUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertScopeObjectVariant0 {
+    #[serde(rename = "type")]
+    pub type_: ContractAlertScopeObjectVariant0Type,
+    pub product_code: String,
+    pub product_filter_codes: Vec<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertScopeObjectVariant0Type {
+    #[default]
+    #[serde(rename = "contract")]
+    Contract,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertScopeObjectVariant1 {
+    #[serde(rename = "type")]
+    pub type_: ContractAlertScopeObjectVariant1Type,
+    pub product_code: String,
+    pub with_product_filters: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertScopeObjectVariant1Type {
+    #[default]
+    #[serde(rename = "contract")]
+    Contract,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ContractAlertScopeObject {
+    Variant1(ContractAlertScopeObjectVariant0),
+    Variant2(ContractAlertScopeObjectVariant1),
+}
+impl Default for ContractAlertScopeObject {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertObject {
+    pub lago_id: String,
+    pub external_contract_id: String,
+    pub code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub name: Option<String>,
+    pub alert_type: ContractAlertObjectAlertType,
+    pub scope: Vec<ContractAlertScopeObject>,
+    pub direction: ContractAlertObjectDirection,
+    pub thresholds: Vec<AlertThresholdObject>,
+    pub previous_value: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub last_processed_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertObjectAlertType {
+    #[default]
+    #[serde(rename = "usage_amount")]
+    UsageAmount,
+    #[serde(rename = "usage_units")]
+    UsageUnits,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertObjectDirection {
+    #[default]
+    #[serde(rename = "increasing")]
+    Increasing,
+    #[serde(rename = "decreasing")]
+    Decreasing,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertsPaginated {
+    pub alerts: Vec<ContractAlertObject>,
+    pub meta: Box<CursorPaginationMeta>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertScopeInput {
+    #[serde(rename = "type")]
+    pub type_: ContractAlertScopeInputType,
+    pub product_code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub product_filter_codes: Optional<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub with_product_filters: Optional<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractAlertScopeInputType {
+    #[default]
+    #[serde(rename = "contract")]
+    Contract,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct AlertThresholdInput {
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub code: Optional<String>,
+    pub value: AlertThresholdInputValue,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub recurring: Optional<bool>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub notify_on: Optional<Vec<AlertThresholdInputNotifyOnItem>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AlertThresholdInputValue {
+    Variant1(f64),
+    Variant2(String),
+}
+impl Default for AlertThresholdInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum AlertThresholdInputNotifyOnItem {
+    #[default]
+    #[serde(rename = "triggered")]
+    Triggered,
+    #[serde(rename = "resolved")]
+    Resolved,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertCreateInput {
+    pub alert: ContractAlertCreate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlert {
+    pub alert: Box<ContractAlertObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractAlertUpdateInput {
+    pub alert: ContractAlertUpdate,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlementValueObject {
+    pub privilege_code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub value: Option<PlanEntitlementValueObjectValue>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PlanEntitlementValueObjectValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for PlanEntitlementValueObjectValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlementObject {
+    pub lago_id: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub plan_code: Option<String>,
+    pub feature_code: String,
+    pub values: Vec<PlanEntitlementValueObject>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub deleted_at: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlementsCollection {
+    pub plan_entitlements: Vec<PlanEntitlementObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementsUpdateInput {
+    pub entitlements:
+        BTreeMap<String, BTreeMap<String, EntitlementsUpdateInputEntitlementsValueValue>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EntitlementsUpdateInputEntitlementsValueValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for EntitlementsUpdateInputEntitlementsValueValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlement {
+    pub plan_entitlement: Box<PlanEntitlementObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlementValueObject {
+    pub privilege_code: String,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub value: Option<ContractEntitlementValueObjectValue>,
+    #[serde(deserialize_with = "super::required_nullable")]
+    pub plan_value: Option<ContractEntitlementValueObjectPlanValue>,
+    pub source: ContractEntitlementValueObjectSource,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ContractEntitlementValueObjectValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for ContractEntitlementValueObjectValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ContractEntitlementValueObjectPlanValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for ContractEntitlementValueObjectPlanValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractEntitlementValueObjectSource {
+    #[default]
+    #[serde(rename = "plan")]
+    Plan,
+    #[serde(rename = "contract")]
+    Contract,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlementObject {
+    pub lago_contract_id: String,
+    pub feature_code: String,
+    pub source: ContractEntitlementObjectSource,
+    pub values: Vec<ContractEntitlementValueObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum ContractEntitlementObjectSource {
+    #[default]
+    #[serde(rename = "plan")]
+    Plan,
+    #[serde(rename = "contract")]
+    Contract,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlementsCollection {
+    pub entitlements: Vec<ContractEntitlementObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlement {
+    pub entitlement: Box<ContractEntitlementObject>,
 }
