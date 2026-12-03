@@ -1951,6 +1951,9 @@ pub enum BillableMetricObjectAggregationType {
     WeightedSumAgg,
     #[serde(rename = "latest_agg")]
     LatestAgg,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1958,6 +1961,9 @@ pub enum BillableMetricObjectWeightedInterval {
     #[default]
     #[serde(rename = "seconds")]
     Seconds,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1969,6 +1975,9 @@ pub enum BillableMetricObjectRoundingFunction {
     Ceil,
     #[serde(rename = "floor")]
     Floor,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2002,6 +2011,9 @@ pub enum ProductObjectProductType {
     Metered,
     #[serde(rename = "fixed")]
     Fixed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2137,6 +2149,9 @@ pub struct RateTierObject {
 pub enum RateTierObjectFlatAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RateTierObjectFlatAmount {
     fn default() -> Self {
@@ -2149,6 +2164,9 @@ impl Default for RateTierObjectFlatAmount {
 pub enum RateTierObjectPerUnitAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RateTierObjectPerUnitAmount {
     fn default() -> Self {
@@ -2161,6 +2179,9 @@ impl Default for RateTierObjectPerUnitAmount {
 pub enum RateTierObjectRate {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RateTierObjectRate {
     fn default() -> Self {
@@ -2208,6 +2229,9 @@ pub struct RatePropertiesObject {
 pub enum RatePropertiesObjectAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectAmount {
     fn default() -> Self {
@@ -2220,6 +2244,9 @@ impl Default for RatePropertiesObjectAmount {
 pub enum RatePropertiesObjectRate {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectRate {
     fn default() -> Self {
@@ -2232,6 +2259,9 @@ impl Default for RatePropertiesObjectRate {
 pub enum RatePropertiesObjectFixedAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectFixedAmount {
     fn default() -> Self {
@@ -2244,6 +2274,9 @@ impl Default for RatePropertiesObjectFixedAmount {
 pub enum RatePropertiesObjectFreeUnitsPerTotalAggregation {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectFreeUnitsPerTotalAggregation {
     fn default() -> Self {
@@ -2256,6 +2289,9 @@ impl Default for RatePropertiesObjectFreeUnitsPerTotalAggregation {
 pub enum RatePropertiesObjectPerTransactionMinAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectPerTransactionMinAmount {
     fn default() -> Self {
@@ -2268,6 +2304,9 @@ impl Default for RatePropertiesObjectPerTransactionMinAmount {
 pub enum RatePropertiesObjectPerTransactionMaxAmount {
     Variant1(f64),
     Variant2(String),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for RatePropertiesObjectPerTransactionMaxAmount {
     fn default() -> Self {
@@ -2305,6 +2344,9 @@ pub enum RateCardRateObjectStatus {
     Active,
     #[serde(rename = "terminated")]
     Terminated,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2326,6 +2368,9 @@ pub enum RateCardRateObjectRateModel {
     Custom,
     #[serde(rename = "dynamic")]
     Dynamic,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2339,6 +2384,9 @@ pub enum RateCardRateObjectBillingIntervalUnit {
     Month,
     #[serde(rename = "year")]
     Year,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2382,6 +2430,9 @@ pub enum RateCardObjectBillingTiming {
     Arrears,
     #[serde(rename = "advance")]
     Advance,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2389,6 +2440,9 @@ pub enum RateCardObjectRegroupPaidFees {
     #[default]
     #[serde(rename = "invoice")]
     Invoice,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2959,6 +3013,9 @@ pub enum RateOverrideObjectRateModel {
     Custom,
     #[serde(rename = "dynamic")]
     Dynamic,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2972,6 +3029,9 @@ pub enum RateOverrideObjectBillingIntervalUnit {
     Month,
     #[serde(rename = "year")]
     Year,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3037,6 +3097,9 @@ pub enum ContractAppliedRateCardObjectBillingScope {
     Cycle,
     #[serde(rename = "segment")]
     Segment,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3189,6 +3252,9 @@ pub enum CustomerObjectAccountType {
     Customer,
     #[serde(rename = "partner")]
     Partner,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3198,6 +3264,9 @@ pub enum CustomerObjectCustomerType {
     Company,
     #[serde(rename = "individual")]
     Individual,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3209,6 +3278,9 @@ pub enum CustomerObjectFinalizeZeroAmountInvoice {
     Skip,
     #[serde(rename = "finalize")]
     Finalize,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3282,6 +3354,9 @@ pub enum ContractObjectStatus {
     Terminated,
     #[serde(rename = "canceled")]
     Canceled,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3378,6 +3453,9 @@ pub enum RateCardUsageSegmentObjectRateModel {
     Custom,
     #[serde(rename = "dynamic")]
     Dynamic,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3419,6 +3497,9 @@ pub enum RateCardUsageObjectProductType {
     Metered,
     #[serde(rename = "fixed")]
     Fixed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3428,6 +3509,9 @@ pub enum RateCardUsageObjectBillingTiming {
     Arrears,
     #[serde(rename = "advance")]
     Advance,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3437,6 +3521,9 @@ pub enum RateCardUsageObjectRateSource {
     Rate,
     #[serde(rename = "phase_override")]
     PhaseOverride,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3556,6 +3643,9 @@ pub enum InvoiceObjectInvoiceType {
     ProgressiveBilling,
     #[serde(rename = "credit_purchase")]
     CreditPurchase,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3579,6 +3669,9 @@ pub enum InvoiceObjectStatus {
     Pending,
     #[serde(rename = "deleted")]
     Deleted,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3590,6 +3683,9 @@ pub enum InvoiceObjectPaymentStatus {
     Succeeded,
     #[serde(rename = "failed")]
     Failed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3707,6 +3803,9 @@ pub enum FeeObjectFeeType {
     Product,
     #[serde(rename = "credit_purchase")]
     CreditPurchase,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3716,6 +3815,9 @@ pub enum FeeObjectBillingTiming {
     Advance,
     #[serde(rename = "arrears")]
     Arrears,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3729,6 +3831,9 @@ pub enum FeeObjectPaymentStatus {
     Failed,
     #[serde(rename = "refunded")]
     Refunded,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3783,6 +3888,9 @@ pub enum ErrorDetailObjectErrorCode {
     TaxVoidingError,
     #[serde(rename = "invoice_generation_error")]
     InvoiceGenerationError,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3950,6 +4058,9 @@ pub enum PaymentObjectPayableType {
     Invoice,
     #[serde(rename = "PaymentRequest")]
     PaymentRequest,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3963,6 +4074,9 @@ pub enum PaymentObjectPaymentStatus {
     Succeeded,
     #[serde(rename = "failed")]
     Failed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3974,6 +4088,9 @@ pub enum PaymentObjectPaymentType {
     Manual,
     #[serde(rename = "x402")]
     X402,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4028,6 +4145,9 @@ pub enum PaymentRequestObjectPaymentStatus {
     Succeeded,
     #[serde(rename = "failed")]
     Failed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4125,6 +4245,9 @@ pub enum CreditNoteErrorDetailObjectErrorCode {
     TaxVoidingError,
     #[serde(rename = "invoice_generation_error")]
     InvoiceGenerationError,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4182,6 +4305,9 @@ pub enum CreditNoteObjectCreditStatus {
     Consumed,
     #[serde(rename = "voided")]
     Voided,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4193,6 +4319,9 @@ pub enum CreditNoteObjectRefundStatus {
     Succeeded,
     #[serde(rename = "failed")]
     Failed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4210,6 +4339,9 @@ pub enum CreditNoteObjectReason {
     FraudulentCharge,
     #[serde(rename = "other")]
     Other,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4386,6 +4518,9 @@ pub enum IntegrationCustomerObjectType {
     Salesforce,
     #[serde(rename = "quickbooks")]
     Quickbooks,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4399,6 +4534,9 @@ pub enum IntegrationCustomerObjectCategory {
     Accounting,
     #[serde(rename = "crm")]
     Crm,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4492,6 +4630,9 @@ pub enum CustomerEndpointObjectAccountType {
     Customer,
     #[serde(rename = "partner")]
     Partner,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4501,6 +4642,9 @@ pub enum CustomerEndpointObjectCustomerType {
     Company,
     #[serde(rename = "individual")]
     Individual,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4512,6 +4656,9 @@ pub enum CustomerEndpointObjectFinalizeZeroAmountInvoice {
     Skip,
     #[serde(rename = "finalize")]
     Finalize,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4758,6 +4905,9 @@ pub enum OrganizationObjectEventsStore {
     Clickhouse,
     #[serde(rename = "postgres")]
     Postgres,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4839,6 +4989,9 @@ pub enum BillingEntityObjectDocumentNumbering {
     PerCustomer,
     #[serde(rename = "per_billing_entity")]
     PerBillingEntity,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4848,6 +5001,9 @@ pub enum BillingEntityObjectPeriodicInvoiceIssuingDateAnchor {
     CurrentPeriodEnd,
     #[serde(rename = "next_period_start")]
     NextPeriodStart,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4857,6 +5013,9 @@ pub enum BillingEntityObjectPeriodicInvoiceIssuingDateAdjustment {
     KeepAnchor,
     #[serde(rename = "align_with_finalization_date")]
     AlignWithFinalizationDate,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5024,6 +5183,9 @@ pub enum BillableMetricEndpointObjectAggregationType {
     WeightedSumAgg,
     #[serde(rename = "latest_agg")]
     LatestAgg,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5031,6 +5193,9 @@ pub enum BillableMetricEndpointObjectWeightedInterval {
     #[default]
     #[serde(rename = "seconds")]
     Seconds,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5042,6 +5207,9 @@ pub enum BillableMetricEndpointObjectRoundingFunction {
     Ceil,
     #[serde(rename = "floor")]
     Floor,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5310,6 +5478,9 @@ pub enum ApiLogObjectHttpMethod {
     Delete,
     #[serde(rename = "patch")]
     Patch,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5345,6 +5516,245 @@ pub struct SecurityLogsPaginated {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct SecurityLog {
     pub security_log: Box<SecurityLogObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub enum WebhookEndpointObjectEventType {
+    #[default]
+    #[serde(rename = "add_on.created")]
+    AddOnCreated,
+    #[serde(rename = "add_on.updated")]
+    AddOnUpdated,
+    #[serde(rename = "add_on.deleted")]
+    AddOnDeleted,
+    #[serde(rename = "alert.resolved")]
+    AlertResolved,
+    #[serde(rename = "alert.triggered")]
+    AlertTriggered,
+    #[serde(rename = "billable_metric.created")]
+    BillableMetricCreated,
+    #[serde(rename = "billable_metric.updated")]
+    BillableMetricUpdated,
+    #[serde(rename = "billable_metric.deleted")]
+    BillableMetricDeleted,
+    #[serde(rename = "customer.created")]
+    CustomerCreated,
+    #[serde(rename = "customer.updated")]
+    CustomerUpdated,
+    #[serde(rename = "customer.accounting_provider_created")]
+    CustomerAccountingProviderCreated,
+    #[serde(rename = "customer.accounting_provider_error")]
+    CustomerAccountingProviderError,
+    #[serde(rename = "customer.crm_provider_created")]
+    CustomerCrmProviderCreated,
+    #[serde(rename = "customer.crm_provider_error")]
+    CustomerCrmProviderError,
+    #[serde(rename = "customer.payment_provider_created")]
+    CustomerPaymentProviderCreated,
+    #[serde(rename = "customer.payment_provider_error")]
+    CustomerPaymentProviderError,
+    #[serde(rename = "customer.checkout_url_generated")]
+    CustomerCheckoutUrlGenerated,
+    #[serde(rename = "customer.tax_provider_error")]
+    CustomerTaxProviderError,
+    #[serde(rename = "customer.vies_check")]
+    CustomerViesCheck,
+    #[serde(rename = "credit_note.created")]
+    CreditNoteCreated,
+    #[serde(rename = "credit_note.generated")]
+    CreditNoteGenerated,
+    #[serde(rename = "credit_note.refund_failure")]
+    CreditNoteRefundFailure,
+    #[serde(rename = "coupon.created")]
+    CouponCreated,
+    #[serde(rename = "coupon.updated")]
+    CouponUpdated,
+    #[serde(rename = "coupon.deleted")]
+    CouponDeleted,
+    #[serde(rename = "coupon.terminated")]
+    CouponTerminated,
+    #[serde(rename = "dunning_campaign.finished")]
+    DunningCampaignFinished,
+    #[serde(rename = "event.error")]
+    EventError,
+    #[serde(rename = "events.errors")]
+    EventsErrors,
+    #[serde(rename = "feature.created")]
+    FeatureCreated,
+    #[serde(rename = "feature.updated")]
+    FeatureUpdated,
+    #[serde(rename = "feature.deleted")]
+    FeatureDeleted,
+    #[serde(rename = "fee.created")]
+    FeeCreated,
+    #[serde(rename = "fee.tax_provider_error")]
+    FeeTaxProviderError,
+    #[serde(rename = "invoice.created")]
+    InvoiceCreated,
+    #[serde(rename = "invoice.one_off_created")]
+    InvoiceOneOffCreated,
+    #[serde(rename = "invoice.paid_credit_added")]
+    InvoicePaidCreditAdded,
+    #[serde(rename = "invoice.generated")]
+    InvoiceGenerated,
+    #[serde(rename = "invoice.drafted")]
+    InvoiceDrafted,
+    #[serde(rename = "invoice.ready_to_finalize")]
+    InvoiceReadyToFinalize,
+    #[serde(rename = "invoice.voided")]
+    InvoiceVoided,
+    #[serde(rename = "invoice.deleted")]
+    InvoiceDeleted,
+    #[serde(rename = "invoice.payment_dispute_lost")]
+    InvoicePaymentDisputeLost,
+    #[serde(rename = "invoice.payment_status_updated")]
+    InvoicePaymentStatusUpdated,
+    #[serde(rename = "invoice.payment_overdue")]
+    InvoicePaymentOverdue,
+    #[serde(rename = "invoice.payment_failure")]
+    InvoicePaymentFailure,
+    #[serde(rename = "invoice.resynced")]
+    InvoiceResynced,
+    #[serde(rename = "integration.provider_error")]
+    IntegrationProviderError,
+    #[serde(rename = "order.created")]
+    OrderCreated,
+    #[serde(rename = "order.executed")]
+    OrderExecuted,
+    #[serde(rename = "order_form.created")]
+    OrderFormCreated,
+    #[serde(rename = "order_form.signed")]
+    OrderFormSigned,
+    #[serde(rename = "order_form.expired")]
+    OrderFormExpired,
+    #[serde(rename = "order_form.voided")]
+    OrderFormVoided,
+    #[serde(rename = "payment.succeeded")]
+    PaymentSucceeded,
+    #[serde(rename = "payment.requires_action")]
+    PaymentRequiresAction,
+    #[serde(rename = "payment_provider.error")]
+    PaymentProviderError,
+    #[serde(rename = "payment_receipt.created")]
+    PaymentReceiptCreated,
+    #[serde(rename = "payment_receipt.generated")]
+    PaymentReceiptGenerated,
+    #[serde(rename = "payment_request.created")]
+    PaymentRequestCreated,
+    #[serde(rename = "payment_request.payment_failure")]
+    PaymentRequestPaymentFailure,
+    #[serde(rename = "payment_request.payment_status_updated")]
+    PaymentRequestPaymentStatusUpdated,
+    #[serde(rename = "plan.created")]
+    PlanCreated,
+    #[serde(rename = "plan.updated")]
+    PlanUpdated,
+    #[serde(rename = "plan.deleted")]
+    PlanDeleted,
+    #[serde(rename = "product_category.created")]
+    ProductCategoryCreated,
+    #[serde(rename = "product_category.updated")]
+    ProductCategoryUpdated,
+    #[serde(rename = "product_category.deleted")]
+    ProductCategoryDeleted,
+    #[serde(rename = "product.created")]
+    ProductCreated,
+    #[serde(rename = "product.updated")]
+    ProductUpdated,
+    #[serde(rename = "product.deleted")]
+    ProductDeleted,
+    #[serde(rename = "product_filter.created")]
+    ProductFilterCreated,
+    #[serde(rename = "product_filter.updated")]
+    ProductFilterUpdated,
+    #[serde(rename = "product_filter.deleted")]
+    ProductFilterDeleted,
+    #[serde(rename = "rate_card.created")]
+    RateCardCreated,
+    #[serde(rename = "rate_card.updated")]
+    RateCardUpdated,
+    #[serde(rename = "rate_card.deleted")]
+    RateCardDeleted,
+    #[serde(rename = "rate_card_rate.created")]
+    RateCardRateCreated,
+    #[serde(rename = "rate_card_rate.updated")]
+    RateCardRateUpdated,
+    #[serde(rename = "rate_card_rate.deleted")]
+    RateCardRateDeleted,
+    #[serde(rename = "plan_rate_card.created")]
+    PlanRateCardCreated,
+    #[serde(rename = "plan_rate_card.updated")]
+    PlanRateCardUpdated,
+    #[serde(rename = "plan_rate_card.deleted")]
+    PlanRateCardDeleted,
+    #[serde(rename = "contract_rate_card.created")]
+    ContractRateCardCreated,
+    #[serde(rename = "contract_rate_card.updated")]
+    ContractRateCardUpdated,
+    #[serde(rename = "contract_rate_card.deleted")]
+    ContractRateCardDeleted,
+    #[serde(rename = "contract.created")]
+    ContractCreated,
+    #[serde(rename = "contract.updated")]
+    ContractUpdated,
+    #[serde(rename = "contract.published")]
+    ContractPublished,
+    #[serde(rename = "contract.started")]
+    ContractStarted,
+    #[serde(rename = "contract.terminated")]
+    ContractTerminated,
+    #[serde(rename = "contract.canceled")]
+    ContractCanceled,
+    #[serde(rename = "quote.created")]
+    QuoteCreated,
+    #[serde(rename = "quote.approved")]
+    QuoteApproved,
+    #[serde(rename = "quote.voided")]
+    QuoteVoided,
+    #[serde(rename = "subscription.canceled")]
+    SubscriptionCanceled,
+    #[serde(rename = "subscription.incomplete")]
+    SubscriptionIncomplete,
+    #[serde(rename = "subscription.terminated")]
+    SubscriptionTerminated,
+    #[serde(rename = "subscription.started")]
+    SubscriptionStarted,
+    #[serde(rename = "subscription.updated")]
+    SubscriptionUpdated,
+    #[serde(rename = "subscription.termination_alert")]
+    SubscriptionTerminationAlert,
+    #[serde(rename = "subscription.trial_ended")]
+    SubscriptionTrialEnded,
+    #[serde(rename = "subscription.usage_threshold_reached")]
+    SubscriptionUsageThresholdReached,
+    #[serde(rename = "wallet.created")]
+    WalletCreated,
+    #[serde(rename = "wallet.depleted_ongoing_balance")]
+    WalletDepletedOngoingBalance,
+    #[serde(rename = "wallet.terminated")]
+    WalletTerminated,
+    #[serde(rename = "wallet.updated")]
+    WalletUpdated,
+    #[serde(rename = "wallet_transaction.created")]
+    WalletTransactionCreated,
+    #[serde(rename = "wallet_transaction.updated")]
+    WalletTransactionUpdated,
+    #[serde(rename = "wallet_transaction.payment_failure")]
+    WalletTransactionPaymentFailure,
+    #[serde(rename = "plan_entitlement.created")]
+    PlanEntitlementCreated,
+    #[serde(rename = "plan_entitlement.updated")]
+    PlanEntitlementUpdated,
+    #[serde(rename = "plan_entitlement.deleted")]
+    PlanEntitlementDeleted,
+    #[serde(rename = "contract_entitlement.created")]
+    ContractEntitlementCreated,
+    #[serde(rename = "contract_entitlement.updated")]
+    ContractEntitlementUpdated,
+    #[serde(rename = "contract_entitlement.deleted")]
+    ContractEntitlementDeleted,
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5584,7 +5994,7 @@ pub enum WebhookEventTypeEnum {
     ContractEntitlementDeleted,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct WebhookEndpointSigningKeyObject {
     pub lago_id: String,
     pub secret_key: String,
@@ -5599,7 +6009,7 @@ pub struct WebhookEndpointObject {
     pub webhook_url: String,
     pub signature_algo: WebhookEndpointObjectSignatureAlgo,
     #[serde(deserialize_with = "super::required_nullable")]
-    pub event_types: Option<Vec<WebhookEventTypeEnum>>,
+    pub event_types: Option<Vec<WebhookEndpointObjectEventType>>,
     pub created_at: String,
     pub updated_at: String,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
@@ -5615,6 +6025,9 @@ pub enum WebhookEndpointObjectSignatureAlgo {
     Hmac,
     #[serde(rename = "standard_webhooks")]
     StandardWebhooks,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5703,6 +6116,9 @@ pub enum FeaturePrivilegeObjectValueType {
     Boolean,
     #[serde(rename = "select")]
     Select,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5860,6 +6276,9 @@ pub enum CatalogWalletSelectorObject {
     Variant2(CatalogWalletSelectorObjectVariant1),
     Variant3(CatalogWalletSelectorObjectVariant2),
     Variant4(CatalogWalletSelectorObjectVariant3),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for CatalogWalletSelectorObject {
     fn default() -> Self {
@@ -5906,6 +6325,9 @@ pub enum PlanWalletObjectTaxApplication {
     TaxOnConsumption,
     #[serde(rename = "tax_on_purchase")]
     TaxOnPurchase,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6003,6 +6425,9 @@ pub enum ContractWalletObjectTaxApplication {
     TaxOnConsumption,
     #[serde(rename = "tax_on_purchase")]
     TaxOnPurchase,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6065,6 +6490,9 @@ pub enum ContractWalletTransactionObjectDirection {
     Inbound,
     #[serde(rename = "outbound")]
     Outbound,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6076,6 +6504,9 @@ pub enum ContractWalletTransactionObjectStatus {
     Settled,
     #[serde(rename = "failed")]
     Failed,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6091,6 +6522,9 @@ pub enum ContractWalletTransactionObjectReason {
     InvoiceApplication,
     #[serde(rename = "void")]
     Void,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6100,6 +6534,9 @@ pub enum ContractWalletTransactionObjectAllocationType {
     BillingCycle,
     #[serde(rename = "ongoing_balance")]
     OngoingBalance,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6129,6 +6566,9 @@ pub enum AlertThresholdObjectNotifyOnItem {
     Triggered,
     #[serde(rename = "resolved")]
     Resolved,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6168,6 +6608,9 @@ pub enum CatalogWalletAlertObjectAlertType {
     Balance,
     #[serde(rename = "ongoing_balance")]
     OngoingBalance,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6175,6 +6618,9 @@ pub enum CatalogWalletAlertObjectDirection {
     #[default]
     #[serde(rename = "decreasing")]
     Decreasing,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6264,6 +6710,9 @@ pub enum ContractAlertScopeObjectVariant1Type {
 pub enum ContractAlertScopeObject {
     Variant1(ContractAlertScopeObjectVariant0),
     Variant2(ContractAlertScopeObjectVariant1),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for ContractAlertScopeObject {
     fn default() -> Self {
@@ -6298,6 +6747,9 @@ pub enum ContractAlertObjectAlertType {
     UsageAmount,
     #[serde(rename = "usage_units")]
     UsageUnits,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6307,6 +6759,9 @@ pub enum ContractAlertObjectDirection {
     Increasing,
     #[serde(rename = "decreasing")]
     Decreasing,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6393,6 +6848,9 @@ pub enum PlanEntitlementValueObjectValue {
     Variant1(String),
     Variant2(i64),
     Variant3(bool),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for PlanEntitlementValueObjectValue {
     fn default() -> Self {
@@ -6458,6 +6916,9 @@ pub enum ContractEntitlementValueObjectValue {
     Variant1(String),
     Variant2(i64),
     Variant3(bool),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for ContractEntitlementValueObjectValue {
     fn default() -> Self {
@@ -6471,6 +6932,9 @@ pub enum ContractEntitlementValueObjectPlanValue {
     Variant1(String),
     Variant2(i64),
     Variant3(bool),
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 impl Default for ContractEntitlementValueObjectPlanValue {
     fn default() -> Self {
@@ -6485,6 +6949,9 @@ pub enum ContractEntitlementValueObjectSource {
     Plan,
     #[serde(rename = "contract")]
     Contract,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6502,6 +6969,9 @@ pub enum ContractEntitlementObjectSource {
     Plan,
     #[serde(rename = "contract")]
     Contract,
+    /// A response value introduced after this version of the client.
+    #[serde(untagged)]
+    Unknown(String),
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6512,4 +6982,15 @@ pub struct ContractEntitlementsCollection {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlement {
     pub entitlement: Box<ContractEntitlementObject>,
+}
+
+impl std::fmt::Debug for WebhookEndpointSigningKeyObject {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("WebhookEndpointSigningKeyObject")
+            .field("lago_id", &self.lago_id)
+            .field("secret_key", &"[REDACTED]")
+            .field("created_at", &self.created_at)
+            .finish()
+    }
 }

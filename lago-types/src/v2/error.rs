@@ -30,6 +30,12 @@ pub enum Error {
     Http(#[from] reqwest::Error),
     #[error("Serialization error: {0}")]
     Serialization(#[from] serde_json::Error),
+    #[error("Could not decode API v2 response: {source}")]
+    ResponseDecode {
+        response: Box<HttpError>,
+        #[source]
+        source: serde_json::Error,
+    },
     #[error("Invalid configuration: {0}")]
     Configuration(String),
     #[error(transparent)]

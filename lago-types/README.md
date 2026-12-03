@@ -552,3 +552,7 @@ Unset fields are omitted from JSON. Required nullable response fields use `Optio
 Decimal and timestamp strings keep their precision. The API validates supplied attributes.
 
 The v2 client requires `lago-types` 0.1.26. Merge and publish the types crate before releasing the client update.
+
+Response enums preserve unknown strings in `Unknown(String)` variants. Input enums remain strict.
+Signing keys are redacted in debug output but remain available for explicit serialization.
+See [release notes](RELEASE_NOTES.md) for v1 changes included since 0.1.25.
