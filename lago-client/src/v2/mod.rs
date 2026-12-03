@@ -68,6 +68,26 @@ mod security_log;
 pub use security_log::SecurityLog;
 mod webhook_endpoint;
 pub use webhook_endpoint::WebhookEndpoint;
+mod feature;
+pub use feature::Feature;
+mod feature_privilege;
+pub use feature_privilege::FeaturePrivilege;
+mod plan_wallet;
+pub use plan_wallet::PlanWallet;
+mod contract_wallet;
+pub use contract_wallet::ContractWallet;
+mod contract_wallet_transaction;
+pub use contract_wallet_transaction::ContractWalletTransaction;
+mod plan_wallet_alert;
+pub use plan_wallet_alert::PlanWalletAlert;
+mod contract_wallet_alert;
+pub use contract_wallet_alert::ContractWalletAlert;
+mod contract_alert;
+pub use contract_alert::ContractAlert;
+mod plan_entitlement;
+pub use plan_entitlement::PlanEntitlement;
+mod contract_entitlement;
+pub use contract_entitlement::ContractEntitlement;
 impl Client {
     pub fn taxes(&self) -> Tax<'_> {
         Tax { client: self }
@@ -180,6 +200,74 @@ impl Client {
     }
     pub fn webhook_endpoints(&self) -> WebhookEndpoint<'_> {
         WebhookEndpoint { client: self }
+    }
+    pub fn features(&self) -> Feature<'_> {
+        Feature { client: self }
+    }
+    pub fn feature_privileges(&self, feature_code: &str) -> FeaturePrivilege<'_> {
+        FeaturePrivilege {
+            client: self,
+            feature_code: feature_code.into(),
+        }
+    }
+    pub fn plan_wallets(&self, plan_code: &str) -> PlanWallet<'_> {
+        PlanWallet {
+            client: self,
+            plan_code: plan_code.into(),
+        }
+    }
+    pub fn contract_wallets(&self, contract_external_id: &str) -> ContractWallet<'_> {
+        ContractWallet {
+            client: self,
+            contract_external_id: contract_external_id.into(),
+        }
+    }
+    pub fn contract_wallet_transactions(
+        &self,
+        contract_external_id: &str,
+        wallet_code: &str,
+    ) -> ContractWalletTransaction<'_> {
+        ContractWalletTransaction {
+            client: self,
+            contract_external_id: contract_external_id.into(),
+            wallet_code: wallet_code.into(),
+        }
+    }
+    pub fn plan_wallet_alerts(&self, plan_code: &str, wallet_code: &str) -> PlanWalletAlert<'_> {
+        PlanWalletAlert {
+            client: self,
+            plan_code: plan_code.into(),
+            wallet_code: wallet_code.into(),
+        }
+    }
+    pub fn contract_wallet_alerts(
+        &self,
+        contract_external_id: &str,
+        wallet_code: &str,
+    ) -> ContractWalletAlert<'_> {
+        ContractWalletAlert {
+            client: self,
+            contract_external_id: contract_external_id.into(),
+            wallet_code: wallet_code.into(),
+        }
+    }
+    pub fn contract_alerts(&self, contract_external_id: &str) -> ContractAlert<'_> {
+        ContractAlert {
+            client: self,
+            contract_external_id: contract_external_id.into(),
+        }
+    }
+    pub fn plan_entitlements(&self, plan_code: &str) -> PlanEntitlement<'_> {
+        PlanEntitlement {
+            client: self,
+            plan_code: plan_code.into(),
+        }
+    }
+    pub fn contract_entitlements(&self, contract_external_id: &str) -> ContractEntitlement<'_> {
+        ContractEntitlement {
+            client: self,
+            contract_external_id: contract_external_id.into(),
+        }
     }
     pub fn catalog_plans(&self) -> CatalogPlan<'_> {
         self.plans()

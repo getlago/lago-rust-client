@@ -20,7 +20,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
     let samples: Value = serde_json::from_str(include_str!("v2/schema_samples.json")).unwrap();
     assert_eq!(contracts["openapi_revision"], OPENAPI_REVISION);
     let operations = contracts["operations"].as_array().unwrap();
-    assert_eq!(operations.len(), 156);
+    assert_eq!(operations.len(), 210);
     for operation in operations {
         let id = operation["operation_id"].as_str().unwrap();
         let mut path = operation["path"].as_str().unwrap().to_string();
@@ -819,7 +819,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .resend_email("lago_id-123", &input, Some(&query))
                     .await
                     .unwrap();
-                Value::Null
+                serde_json::Value::Null
             }
             "retryTaxesInvoice" => serde_json::to_value(
                 client
@@ -837,7 +837,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .retry_payment("lago_id-123", &input, Some(&query))
                     .await
                     .unwrap();
-                Value::Null
+                serde_json::Value::Null
             }
             "finalizeInvoice" => serde_json::to_value(
                 client
@@ -977,7 +977,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .resend_email("lago_id-123", &input, Some(&query))
                     .await
                     .unwrap();
-                Value::Null
+                serde_json::Value::Null
             }
             "findAllCreditNotes" => {
                 serde_json::to_value(client.credit_notes().get_all(Some(&query)).await.unwrap())
@@ -1058,7 +1058,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .resend_email("lago_id-123", &input, Some(&query))
                     .await
                     .unwrap();
-                Value::Null
+                serde_json::Value::Null
             }
             "voidCreditNote" => serde_json::to_value(
                 client
@@ -1470,6 +1470,512 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                 client
                     .webhook_endpoints()
                     .delete("lago_id-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllFeatures" => {
+                serde_json::to_value(client.features().get_all(Some(&query)).await.unwrap())
+                    .unwrap()
+            }
+            "createFeature" => {
+                let input: models::FeatureCreate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .features()
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findFeature" => serde_json::to_value(
+                client
+                    .features()
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateFeature" => {
+                let input: models::FeatureUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .features()
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchFeature" => {
+                let input: models::FeatureUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .features()
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyFeature" => serde_json::to_value(
+                client
+                    .features()
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllFeaturePrivileges" => serde_json::to_value(
+                client
+                    .feature_privileges("feature_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createFeaturePrivilege" => {
+                let input: models::FeaturePrivilegeCreate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .feature_privileges("feature_code-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findFeaturePrivilege" => serde_json::to_value(
+                client
+                    .feature_privileges("feature_code-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateFeaturePrivilege" => {
+                let input: models::FeaturePrivilegeUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .feature_privileges("feature_code-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchFeaturePrivilege" => {
+                let input: models::FeaturePrivilegeUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .feature_privileges("feature_code-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyFeaturePrivilege" => serde_json::to_value(
+                client
+                    .feature_privileges("feature_code-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllPlanWallets" => serde_json::to_value(
+                client
+                    .plan_wallets("plan_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createPlanWallet" => {
+                let input: models::PlanWalletCreate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallets("plan_code-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findPlanWallet" => serde_json::to_value(
+                client
+                    .plan_wallets("plan_code-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updatePlanWallet" => {
+                let input: models::PlanWalletUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallets("plan_code-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchPlanWallet" => {
+                let input: models::PlanWalletUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallets("plan_code-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyPlanWallet" => serde_json::to_value(
+                client
+                    .plan_wallets("plan_code-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllContractWallets" => serde_json::to_value(
+                client
+                    .contract_wallets("contract_external_id-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createContractWallet" => {
+                let input: models::ContractWalletCreate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallets("contract_external_id-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findContractWallet" => serde_json::to_value(
+                client
+                    .contract_wallets("contract_external_id-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateContractWallet" => {
+                let input: models::ContractWalletUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallets("contract_external_id-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchContractWallet" => {
+                let input: models::ContractWalletUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallets("contract_external_id-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyContractWallet" => serde_json::to_value(
+                client
+                    .contract_wallets("contract_external_id-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllContractWalletTransactions" => serde_json::to_value(
+                client
+                    .contract_wallet_transactions("contract_external_id-123", "wallet_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findContractWalletTransaction" => serde_json::to_value(
+                client
+                    .contract_wallet_transactions("contract_external_id-123", "wallet_code-123")
+                    .get("id-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllPlanWalletAlerts" => serde_json::to_value(
+                client
+                    .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createPlanWalletAlert" => {
+                let input: models::CatalogWalletAlertCreate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findPlanWalletAlert" => serde_json::to_value(
+                client
+                    .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updatePlanWalletAlert" => {
+                let input: models::CatalogWalletAlertUpdate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchPlanWalletAlert" => {
+                let input: models::CatalogWalletAlertUpdate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyPlanWalletAlert" => serde_json::to_value(
+                client
+                    .plan_wallet_alerts("plan_code-123", "wallet_code-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllContractWalletAlerts" => serde_json::to_value(
+                client
+                    .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createContractWalletAlert" => {
+                let input: models::CatalogWalletAlertCreate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findContractWalletAlert" => serde_json::to_value(
+                client
+                    .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateContractWalletAlert" => {
+                let input: models::CatalogWalletAlertUpdate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchContractWalletAlert" => {
+                let input: models::CatalogWalletAlertUpdate =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyContractWalletAlert" => serde_json::to_value(
+                client
+                    .contract_wallet_alerts("contract_external_id-123", "wallet_code-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllContractAlerts" => serde_json::to_value(
+                client
+                    .contract_alerts("contract_external_id-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "createContractAlert" => {
+                let input: models::ContractAlertCreate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_alerts("contract_external_id-123")
+                        .create(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findContractAlert" => serde_json::to_value(
+                client
+                    .contract_alerts("contract_external_id-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateContractAlert" => {
+                let input: models::ContractAlertUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_alerts("contract_external_id-123")
+                        .update(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchContractAlert" => {
+                let input: models::ContractAlertUpdate = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_alerts("contract_external_id-123")
+                        .patch(&input, "code-123", Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyContractAlert" => serde_json::to_value(
+                client
+                    .contract_alerts("contract_external_id-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllPlanEntitlements" => serde_json::to_value(
+                client
+                    .plan_entitlements("plan_code-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "replacePlanEntitlements" => {
+                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_entitlements("plan_code-123")
+                        .replace(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "updatePlanEntitlements" => {
+                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_entitlements("plan_code-123")
+                        .update(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "findPlanEntitlement" => serde_json::to_value(
+                client
+                    .plan_entitlements("plan_code-123")
+                    .get("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "destroyPlanEntitlement" => serde_json::to_value(
+                client
+                    .plan_entitlements("plan_code-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "destroyPlanEntitlementPrivilege" => serde_json::to_value(
+                client
+                    .plan_entitlements("plan_code-123")
+                    .delete_privilege("code-123", "privilege_code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "findAllContractEntitlements" => serde_json::to_value(
+                client
+                    .contract_entitlements("contract_external_id-123")
+                    .get_all(Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateContractEntitlements" => {
+                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_entitlements("contract_external_id-123")
+                        .update(&input, Some(&query))
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyContractEntitlement" => serde_json::to_value(
+                client
+                    .contract_entitlements("contract_external_id-123")
+                    .delete("code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "destroyContractEntitlementPrivilege" => serde_json::to_value(
+                client
+                    .contract_entitlements("contract_external_id-123")
+                    .delete_privilege("code-123", "privilege_code-123", Some(&query))
                     .await
                     .unwrap(),
             )
