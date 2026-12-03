@@ -529,3 +529,30 @@ cargo publish
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+## API v2
+
+Native API v2 models are available under `lago_types::v2::models`. Existing v1 modules are unchanged.
+The models cover all 241 schemas in [OpenAPI revision 7991669](https://github.com/getlago/lago-openapi/blob/7991669dbcb1b97b6fa841b1e8114efe97d0a9b3/openapi-v2.yaml).
+
+```rust
+use lago_types::v2::{Optional, models::ContractCreate};
+
+let contract = ContractCreate {
+    external_id: "contract-123".into(),
+    external_customer_id: "customer-123".into(),
+    code: "initial".into(),
+    name: Optional::Value("Annual contract".into()),
+    ..Default::default()
+};
+```
+
+Optional fields distinguish `Optional::Unset`, `Optional::Null`, and `Optional::Value(value)`.
+Unset fields are omitted from JSON. Required nullable response fields use `Option<T>` and retain their JSON key when null.
+Decimal and timestamp strings keep their precision. The API validates supplied attributes.
+
+The v2 client requires `lago-types` 0.1.26. Merge and publish the types crate before releasing the client update.
+
+Response enums preserve unknown strings in `Unknown(String)` variants. Input enums remain strict.
+Signing keys are redacted in debug output but remain available for explicit serialization.
+See [release notes](RELEASE_NOTES.md) for v1 changes included since 0.1.25.
