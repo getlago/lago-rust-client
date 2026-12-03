@@ -38,6 +38,7 @@ fn selector_variants_keep_their_distinct_fields() {
         json!({"type":"product_filters","code":"eu","product_code":"api_requests"}),
     ] {
         let parsed: CatalogWalletSelectorObject = serde_json::from_value(value.clone()).unwrap();
+        assert!(!matches!(&parsed, CatalogWalletSelectorObject::Unknown(_)));
         assert_eq!(serde_json::to_value(parsed).unwrap(), value);
     }
 }
@@ -49,6 +50,7 @@ fn alert_scope_variants_keep_filters_and_false_values() {
         json!({"type":"contract","product_code":"api_requests","product_filter_codes":["eu"]}),
     ] {
         let parsed: ContractAlertScopeObject = serde_json::from_value(value.clone()).unwrap();
+        assert!(!matches!(&parsed, ContractAlertScopeObject::Unknown(_)));
         assert_eq!(serde_json::to_value(parsed).unwrap(), value);
     }
 }

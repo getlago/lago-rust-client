@@ -6276,9 +6276,9 @@ pub enum CatalogWalletSelectorObject {
     Variant2(CatalogWalletSelectorObjectVariant1),
     Variant3(CatalogWalletSelectorObjectVariant2),
     Variant4(CatalogWalletSelectorObjectVariant3),
-    /// A response value introduced after this version of the client.
+    /// A response object introduced after this version of the client.
     #[serde(untagged)]
-    Unknown(String),
+    Unknown(serde_json::Value),
 }
 impl Default for CatalogWalletSelectorObject {
     fn default() -> Self {
@@ -6710,9 +6710,9 @@ pub enum ContractAlertScopeObjectVariant1Type {
 pub enum ContractAlertScopeObject {
     Variant1(ContractAlertScopeObjectVariant0),
     Variant2(ContractAlertScopeObjectVariant1),
-    /// A response value introduced after this version of the client.
+    /// A response object introduced after this version of the client.
     #[serde(untagged)]
-    Unknown(String),
+    Unknown(serde_json::Value),
 }
 impl Default for ContractAlertScopeObject {
     fn default() -> Self {
