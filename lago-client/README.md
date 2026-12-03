@@ -773,3 +773,8 @@ cargo publish
 ## License
 
 This project is licensed under the same license as the parent Lago Rust Client.
+## API v2 (beta)
+
+Use `lago_client::v2::Client` for native API v2 endpoints. See the [API v2 guide](docs/api-v2.md) for configuration, typed inputs, contract codes, and cursor pagination.
+
+Requires `lago-types` 0.1.26. Merge and publish the types crate before releasing this client update.
