@@ -883,6 +883,8 @@ pub enum CustomerCreateIntegrationCustomersItemIntegrationType {
     Avalara,
     #[serde(rename = "xero")]
     Xero,
+    #[serde(rename = "quickbooks")]
+    Quickbooks,
     #[serde(rename = "hubspot")]
     Hubspot,
     #[serde(rename = "salesforce")]
@@ -1071,6 +1073,8 @@ pub enum CustomerUpdateIntegrationCustomersItemIntegrationType {
     Avalara,
     #[serde(rename = "xero")]
     Xero,
+    #[serde(rename = "quickbooks")]
+    Quickbooks,
     #[serde(rename = "hubspot")]
     Hubspot,
     #[serde(rename = "salesforce")]
@@ -4865,6 +4869,8 @@ pub enum CustomerBaseInputIntegrationCustomersItemIntegrationType {
     Avalara,
     #[serde(rename = "xero")]
     Xero,
+    #[serde(rename = "quickbooks")]
+    Quickbooks,
     #[serde(rename = "hubspot")]
     Hubspot,
     #[serde(rename = "salesforce")]
