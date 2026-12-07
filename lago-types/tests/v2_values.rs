@@ -91,3 +91,31 @@ fn rate_properties_reject_removed_keys_and_preserve_custom_fields() {
     let input: RatePropertiesInput = serde_json::from_value(sample.clone()).unwrap();
     assert_eq!(serde_json::to_value(input).unwrap(), sample);
 }
+
+#[test]
+fn integration_customers_accept_quickbooks() {
+    let link = json!({"integration_type": "quickbooks", "integration_code": "qb_main"});
+    let create: CustomerCreateIntegrationCustomersItem =
+        serde_json::from_value(link.clone()).unwrap();
+    assert_eq!(
+        serde_json::to_value(create).unwrap()["integration_type"],
+        "quickbooks"
+    );
+    let update: CustomerUpdateIntegrationCustomersItem =
+        serde_json::from_value(link.clone()).unwrap();
+    assert_eq!(
+        serde_json::to_value(update).unwrap()["integration_type"],
+        "quickbooks"
+    );
+    let base: CustomerBaseInputIntegrationCustomersItem = serde_json::from_value(link).unwrap();
+    assert_eq!(
+        serde_json::to_value(base).unwrap()["integration_type"],
+        "quickbooks"
+    );
+    assert!(
+        serde_json::from_value::<CustomerCreateIntegrationCustomersItem>(
+            json!({"integration_type": "unknown_provider"})
+        )
+        .is_err()
+    );
+}
