@@ -17,6 +17,7 @@ pub struct Invoice {
     pub billing_entity_code: Option<String>,
     pub sequential_id: Option<i32>,
     pub number: String,
+    pub purchase_order_number: Option<String>,
     pub issuing_date: String,
     pub invoice_type: InvoiceType,
     pub status: InvoiceStatus,
@@ -30,7 +31,11 @@ pub struct Invoice {
     pub sub_total_including_taxes_amount_cents: i64,
     pub prepaid_credit_amount_cents: i64,
     pub progressive_billing_credit_amount_cents: i64,
+    pub progressive_billing_trigger: Option<InvoiceProgressiveBillingTrigger>,
     pub total_amount_cents: i64,
+    pub total_due_amount_cents: Option<i64>,
+    pub total_paid_amount_cents: Option<i64>,
+    pub total_offsetted_credit_note_amount_cents: Option<i64>,
     pub version_number: Option<i32>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
@@ -39,7 +44,10 @@ pub struct Invoice {
     pub payment_overdue: Option<bool>,
     pub net_payment_term: Option<i32>,
     pub self_billed: Option<bool>,
+    pub voided_at: Option<DateTime<Utc>>,
     pub file_url: Option<String>,
+    pub xml_url: Option<String>,
+    pub web_url: Option<String>,
     pub customer: Option<Customer>,
     pub billing_periods: Option<Vec<InvoiceBillingPeriod>>,
     pub metadata: Option<Vec<InvoiceMetadata>>,
@@ -89,6 +97,8 @@ pub struct Fee {
     pub units: String,
     /// Precise unit amount as string
     pub precise_unit_amount: Option<String>,
+    /// Progressive billing credit applied to the fee in cents; null on fees created before it was recorded
+    pub progressive_billing_credit_amount_cents: Option<i64>,
     /// Total aggregated units
     pub total_aggregated_units: Option<String>,
     /// Number of events that contributed to this fee
@@ -163,6 +173,7 @@ pub enum InvoiceType {
     Credit,
     OneOff,
     ProgressiveBilling,
+    AdvanceCharges,
 }
 
 /// Defines the current status of an invoice.
@@ -175,6 +186,7 @@ pub enum InvoiceStatus {
     Voided,
     Pending,
     Failed,
+    Deleted,
 }
 
 /// Defines the payment status of an invoice.
@@ -185,6 +197,19 @@ pub enum InvoicePaymentStatus {
     Pending,
     Succeeded,
     Failed,
+}
+
+/// Defines what triggered a progressive billing invoice.
+#[derive(Debug, Clone, Serialize, Deserialize, EnumString)]
+#[serde(rename_all = "snake_case")]
+#[strum(serialize_all = "snake_case")]
+pub enum InvoiceProgressiveBillingTrigger {
+    UsageThreshold,
+    WalletExpiration,
+    /// A trigger added to the API after this version of the client, kept as sent.
+    #[serde(untagged)]
+    #[strum(disabled)]
+    Unknown(String),
 }
 
 /// Represents a billing period associated with an invoice.
@@ -253,4 +278,131 @@ pub struct InvoiceAppliedUsageThreshold {
     pub lifetime_usage_amount_cents: Option<i64>,
     pub created_at: DateTime<Utc>,
     pub usage_threshold: UsageThreshold,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::models::customer::{CustomerIntegrationType, CustomerPaymentProvider};
+
+    fn invoice_json(integration_type: &str, payment_provider: &str) -> String {
+        format!(
+            r#"{{
+                "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+                "number": "LAG-1234-001-001",
+                "issuing_date": "2026-10-01",
+                "invoice_type": "subscription",
+                "status": "finalized",
+                "payment_status": "pending",
+                "currency": "EUR",
+                "fees_amount_cents": 100,
+                "coupons_amount_cents": 0,
+                "credit_notes_amount_cents": 0,
+                "sub_total_excluding_taxes_amount_cents": 100,
+                "taxes_amount_cents": 20,
+                "sub_total_including_taxes_amount_cents": 120,
+                "prepaid_credit_amount_cents": 0,
+                "progressive_billing_credit_amount_cents": 0,
+                "total_amount_cents": 120,
+                "created_at": "2026-10-01T00:00:00Z",
+                "updated_at": "2026-10-01T00:00:00Z",
+                "customer": {{
+                    "lago_id": "2b012b01-2b01-2b01-2b01-2b012b012b01",
+                    "external_id": "customer_123",
+                    "applicable_timezone": "UTC",
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "updated_at": "2026-01-01T00:00:00Z",
+                    "billing_entity_code": "default",
+                    "account_type": "customer",
+                    "finalize_zero_amount_invoice": "inherit",
+                    "skip_invoice_custom_sections": false,
+                    "billing_configuration": {{
+                        "payment_provider": "{payment_provider}",
+                        "payment_provider_code": "my_provider"
+                    }},
+                    "shipping_address": {{}},
+                    "metadata": [],
+                    "integration_customers": [
+                        {{
+                            "lago_id": "3c123c12-3c12-3c12-3c12-3c123c123c12",
+                            "type": "{integration_type}",
+                            "integration_code": "my_integration",
+                            "external_customer_id": null,
+                            "subsidiary_id": null
+                        }}
+                    ]
+                }}
+            }}"#
+        )
+    }
+
+    #[test]
+    fn deserializes_a_customer_with_a_new_integration_and_payment_provider() {
+        let invoice: Invoice = serde_json::from_str(&invoice_json("hubspot", "moneyhash")).unwrap();
+        let customer = invoice.customer.unwrap();
+        let integration = &customer.integration_customers[0];
+
+        assert!(matches!(
+            integration.integration_type,
+            CustomerIntegrationType::Hubspot
+        ));
+        assert!(!integration.sync_with_provider);
+        assert!(matches!(
+            customer.billing_configuration.payment_provider,
+            Some(CustomerPaymentProvider::Moneyhash)
+        ));
+    }
+
+    #[test]
+    fn deserializes_an_invoice_without_progressive_billing_trigger() {
+        let invoice: Invoice = serde_json::from_str(&invoice_json("hubspot", "moneyhash")).unwrap();
+
+        assert!(invoice.progressive_billing_trigger.is_none());
+    }
+
+    fn invoice_with_trigger(trigger: &str) -> Invoice {
+        let anchor = r#""progressive_billing_credit_amount_cents": 0,"#;
+        let field = format!(r#""progressive_billing_trigger": {trigger},"#);
+        let template = invoice_json("hubspot", "moneyhash");
+        let json = template.replace(anchor, &format!("{anchor} {field}"));
+
+        serde_json::from_str(&json).unwrap()
+    }
+
+    #[test]
+    fn deserializes_a_wallet_expiration_trigger() {
+        let invoice = invoice_with_trigger(r#""wallet_expiration""#);
+
+        assert!(matches!(
+            invoice.progressive_billing_trigger,
+            Some(InvoiceProgressiveBillingTrigger::WalletExpiration)
+        ));
+    }
+
+    #[test]
+    fn deserializes_a_usage_threshold_trigger() {
+        let invoice = invoice_with_trigger(r#""usage_threshold""#);
+
+        assert!(matches!(
+            invoice.progressive_billing_trigger,
+            Some(InvoiceProgressiveBillingTrigger::UsageThreshold)
+        ));
+    }
+
+    #[test]
+    fn deserializes_a_null_trigger() {
+        let invoice = invoice_with_trigger("null");
+
+        assert!(invoice.progressive_billing_trigger.is_none());
+    }
+
+    #[test]
+    fn deserializes_an_unknown_trigger() {
+        let invoice = invoice_with_trigger(r#""manual""#);
+
+        assert!(matches!(
+            invoice.progressive_billing_trigger,
+            Some(InvoiceProgressiveBillingTrigger::Unknown(ref trigger)) if trigger == "manual"
+        ));
+    }
 }

@@ -111,6 +111,28 @@ impl GetInvoiceRequest {
     }
 }
 
+/// Request parameters for deleting a draft invoice.
+///
+/// This struct contains the identifier needed to permanently delete a
+/// `draft` invoice from the API.
+#[derive(Debug, Clone)]
+pub struct DeleteInvoiceRequest {
+    pub invoice_id: String,
+}
+
+impl DeleteInvoiceRequest {
+    /// Creates a new delete invoice request.
+    ///
+    /// # Arguments
+    /// * `invoice_id` - The unique identifier of the draft invoice to delete
+    ///
+    /// # Returns
+    /// A new `DeleteInvoiceRequest` instance with the specified invoice ID.
+    pub fn new(invoice_id: String) -> Self {
+        Self { invoice_id }
+    }
+}
+
 /// Billing time determines when recurring billing cycles occur.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -479,6 +501,16 @@ pub struct CreateInvoiceFeeInput {
     /// Optional tax codes to apply to this fee.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tax_codes: Option<Vec<String>>,
+    /// Lower boundary of the service period covered by this fee.
+    /// ISO 8601 datetime expressed in UTC, e.g. `2022-08-08T00:00:00Z`.
+    /// Must be set together with `to_datetime` — the API rejects one without the other.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_datetime: Option<String>,
+    /// Upper boundary of the service period covered by this fee.
+    /// ISO 8601 datetime expressed in UTC, e.g. `2022-08-31T23:59:59Z`.
+    /// Must be set together with `from_datetime` — the API rejects one without the other.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_datetime: Option<String>,
 }
 
 impl CreateInvoiceFeeInput {
@@ -497,6 +529,8 @@ impl CreateInvoiceFeeInput {
             unit_amount_cents: None,
             description: None,
             tax_codes: None,
+            from_datetime: None,
+            to_datetime: None,
         }
     }
 
@@ -517,6 +551,20 @@ impl CreateInvoiceFeeInput {
         self.tax_codes = Some(tax_codes);
         self
     }
+
+    /// Sets the service period covered by this fee.
+    ///
+    /// The API requires both boundaries together, so they are set as a pair.
+    /// Both expect an ISO 8601 datetime expressed in UTC.
+    ///
+    /// # Arguments
+    /// * `from_datetime` - Lower boundary, e.g. `2022-08-08T00:00:00Z`
+    /// * `to_datetime` - Upper boundary, e.g. `2022-08-31T23:59:59Z`
+    pub fn with_service_period(mut self, from_datetime: String, to_datetime: String) -> Self {
+        self.from_datetime = Some(from_datetime);
+        self.to_datetime = Some(to_datetime);
+        self
+    }
 }
 
 /// Input for creating a one-off invoice.
@@ -531,6 +579,9 @@ pub struct CreateInvoiceInput {
     pub currency: String,
     /// The list of fees to include in the invoice.
     pub fees: Vec<CreateInvoiceFeeInput>,
+    /// Optional purchase order number to associate with the invoice.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub purchase_order_number: Option<String>,
 }
 
 impl CreateInvoiceInput {
@@ -552,7 +603,14 @@ impl CreateInvoiceInput {
             external_customer_id,
             currency,
             fees,
+            purchase_order_number: None,
         }
+    }
+
+    /// Sets the purchase order number to associate with the invoice.
+    pub fn with_purchase_order_number(mut self, purchase_order_number: String) -> Self {
+        self.purchase_order_number = Some(purchase_order_number);
+        self
     }
 }
 
@@ -859,5 +917,31 @@ impl VoidInvoiceRequest {
     /// A new `VoidInvoiceRequest` instance
     pub fn new(lago_id: String) -> Self {
         Self { lago_id }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn service_period_is_omitted_when_unset() {
+        let fee = CreateInvoiceFeeInput::new("setup_fee".to_string(), 1.0);
+        let json = serde_json::to_value(&fee).unwrap();
+
+        assert!(json.get("from_datetime").is_none());
+        assert!(json.get("to_datetime").is_none());
+    }
+
+    #[test]
+    fn service_period_is_serialized_when_set() {
+        let fee = CreateInvoiceFeeInput::new("setup_fee".to_string(), 1.0).with_service_period(
+            "2022-08-08T00:00:00Z".to_string(),
+            "2022-08-31T23:59:59Z".to_string(),
+        );
+        let json = serde_json::to_value(&fee).unwrap();
+
+        assert_eq!(json["from_datetime"], "2022-08-08T00:00:00Z");
+        assert_eq!(json["to_datetime"], "2022-08-31T23:59:59Z");
     }
 }

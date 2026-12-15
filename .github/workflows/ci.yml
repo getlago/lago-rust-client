@@ -4,7 +4,6 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 env:
   CARGO_TERM_COLOR: always
@@ -61,6 +60,7 @@ jobs:
         cargo publish --dry-run --verbose
 
     - name: Test dry run publish (lago-client)
+      if: ${{ github.event_name == 'push' || github.event.pull_request.base.ref == 'main' }}
       run: |
         cd lago-client
         cargo publish --dry-run --verbose

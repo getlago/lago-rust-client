@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::filters::common::ListFilters;
 use crate::filters::subscription::SubscriptionFilters;
-use crate::models::{PaginationParams, SubscriptionBillingTime};
+use crate::models::{PaginationParams, SubscriptionActivationRuleType, SubscriptionBillingTime};
 use crate::requests::plan_charge::{PresentationGroupKey, set_presentation_group_keys};
 
 /// Request parameters for listing subscriptions.
@@ -125,6 +125,12 @@ pub struct CreateSubscriptionInput {
     /// Plan overrides to customize the plan for this subscription.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plan_overrides: Option<SubscriptionPlanOverrides>,
+    /// Activation rules that gate the subscription activation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub activation_rules: Option<Vec<SubscriptionActivationRuleInput>>,
+    /// Purchase order number added to invoices generated for this subscription.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub purchase_order_number: Option<String>,
 }
 
 impl CreateSubscriptionInput {
@@ -139,6 +145,8 @@ impl CreateSubscriptionInput {
             subscription_at: None,
             ending_at: None,
             plan_overrides: None,
+            activation_rules: None,
+            purchase_order_number: None,
         }
     }
 
@@ -177,6 +185,21 @@ impl CreateSubscriptionInput {
         self.plan_overrides = Some(plan_overrides);
         self
     }
+
+    /// Sets the activation rules.
+    pub fn with_activation_rules(
+        mut self,
+        activation_rules: Vec<SubscriptionActivationRuleInput>,
+    ) -> Self {
+        self.activation_rules = Some(activation_rules);
+        self
+    }
+
+    /// Sets the purchase order number.
+    pub fn with_purchase_order_number(mut self, purchase_order_number: String) -> Self {
+        self.purchase_order_number = Some(purchase_order_number);
+        self
+    }
 }
 
 /// Request for creating a subscription.
@@ -212,6 +235,12 @@ pub struct UpdateSubscriptionInput {
     /// Plan overrides to customize the plan for this subscription.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plan_overrides: Option<SubscriptionPlanOverrides>,
+    /// Activation rules that gate the subscription activation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub activation_rules: Option<Vec<SubscriptionActivationRuleInput>>,
+    /// Purchase order number added to invoices generated for this subscription.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub purchase_order_number: Option<String>,
 }
 
 impl UpdateSubscriptionInput {
@@ -223,6 +252,8 @@ impl UpdateSubscriptionInput {
             plan_code: None,
             subscription_at: None,
             plan_overrides: None,
+            activation_rules: None,
+            purchase_order_number: None,
         }
     }
 
@@ -253,6 +284,21 @@ impl UpdateSubscriptionInput {
     /// Sets plan overrides.
     pub fn with_plan_overrides(mut self, plan_overrides: SubscriptionPlanOverrides) -> Self {
         self.plan_overrides = Some(plan_overrides);
+        self
+    }
+
+    /// Sets the activation rules.
+    pub fn with_activation_rules(
+        mut self,
+        activation_rules: Vec<SubscriptionActivationRuleInput>,
+    ) -> Self {
+        self.activation_rules = Some(activation_rules);
+        self
+    }
+
+    /// Sets the purchase order number.
+    pub fn with_purchase_order_number(mut self, purchase_order_number: String) -> Self {
+        self.purchase_order_number = Some(purchase_order_number);
         self
     }
 }
@@ -435,6 +481,33 @@ impl SubscriptionChargeOverride {
         presentation_group_keys: Vec<PresentationGroupKey>,
     ) -> Self {
         set_presentation_group_keys(&mut self.properties, presentation_group_keys);
+        self
+    }
+}
+
+/// Input for an activation rule that gates a subscription's activation.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SubscriptionActivationRuleInput {
+    /// The type of the activation rule.
+    #[serde(rename = "type")]
+    pub rule_type: SubscriptionActivationRuleType,
+    /// Hours the subscription stays incomplete awaiting payment before cancellation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout_hours: Option<i64>,
+}
+
+impl SubscriptionActivationRuleInput {
+    /// Creates a new activation rule input of the given type.
+    pub fn new(rule_type: SubscriptionActivationRuleType) -> Self {
+        Self {
+            rule_type,
+            timeout_hours: None,
+        }
+    }
+
+    /// Sets the timeout in hours.
+    pub fn with_timeout_hours(mut self, timeout_hours: i64) -> Self {
+        self.timeout_hours = Some(timeout_hours);
         self
     }
 }

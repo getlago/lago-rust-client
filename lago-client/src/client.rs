@@ -161,7 +161,11 @@ impl LagoClient {
             let response = match request_builder.send().await {
                 Ok(response) => response,
                 Err(e) => {
-                    if attempt >= self.config.retry_config().max_attempts {
+                    // A request that failed in transit (timeout, reset) may already have been processed by
+                    // the server, so it is only sent again when retries are enabled.
+                    if attempt >= self.config.retry_config().max_attempts
+                        || self.config.retry_config().mode == RetryMode::Off
+                    {
                         return Err(LagoError::Http(e));
                     }
 
@@ -759,6 +763,66 @@ mod tests {
             LagoError::Http(_) => {}
             other => panic!("Expected HTTP error, got: {other:?}"),
         }
+    }
+
+    /// A server that reads one request and closes the connection without answering, counting connections.
+    async fn closing_server() -> (String, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use tokio::io::AsyncReadExt;
+
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let requests = std::sync::Arc::new(AtomicUsize::new(0));
+        let counter = requests.clone();
+        tokio::spawn(async move {
+            while let Ok((mut socket, _)) = listener.accept().await {
+                // Read the whole request (headers and body) so it counts as received, then close without
+                // answering, as when the server processed it but the reply was lost.
+                let mut received = 0;
+                let mut buf = [0u8; 4096];
+                while let Ok(Ok(n)) =
+                    tokio::time::timeout(Duration::from_millis(200), socket.read(&mut buf)).await
+                {
+                    if n == 0 {
+                        break;
+                    }
+                    received += n;
+                }
+                if received > 0 {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                }
+                drop(socket);
+            }
+        });
+        (url, requests)
+    }
+
+    #[tokio::test]
+    async fn test_no_resend_after_connection_error_when_retry_off() {
+        let (base_url, requests) = closing_server().await;
+        // Default config: RetryMode::Off
+        let client = create_test_client(&base_url);
+        let url = format!("{base_url}/invoices");
+        let body = TestRequest {
+            name: "one-off".to_string(),
+        };
+
+        let result: Result<TestResponse> = client.make_request("POST", &url, Some(&body)).await;
+
+        assert!(matches!(result, Err(LagoError::Http(_))));
+        assert_eq!(requests.load(std::sync::atomic::Ordering::SeqCst), 1);
+    }
+
+    #[tokio::test]
+    async fn test_resend_after_connection_error_when_retry_on() {
+        let (base_url, requests) = closing_server().await;
+        let client = create_retry_client(&base_url, 2);
+        let url = format!("{base_url}/test");
+
+        let result: Result<TestResponse> = client.make_request("GET", &url, None::<&()>).await;
+
+        assert!(matches!(result, Err(LagoError::Http(_))));
+        assert_eq!(requests.load(std::sync::atomic::Ordering::SeqCst), 3); // initial + 2 retries
     }
 
     #[tokio::test]
