@@ -6874,7 +6874,9 @@ pub struct PlanEntitlementObject {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PlanEntitlementsCollection {
     pub plan_entitlements: Vec<PlanEntitlementObject>,
-    pub meta: Box<CursorPaginationMeta>,
+    // Optional while the deprecated whole-map write calls still decode this collection without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<Box<CursorPaginationMeta>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6921,6 +6923,26 @@ pub enum PlanEntitlementValueInputValue {
     Variant3(bool),
 }
 impl Default for PlanEntitlementValueInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+/// Input of the whole-map entitlement routes, which the API no longer serves.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementsUpdateInput {
+    pub entitlements:
+        BTreeMap<String, BTreeMap<String, EntitlementsUpdateInputEntitlementsValueValue>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EntitlementsUpdateInputEntitlementsValueValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for EntitlementsUpdateInputEntitlementsValueValue {
     fn default() -> Self {
         Self::Variant1(Default::default())
     }
@@ -7007,13 +7029,19 @@ pub enum ContractEntitlementObjectSource {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlementsCollection {
-    pub contract_entitlements: Vec<ContractEntitlementObject>,
-    pub meta: Box<CursorPaginationMeta>,
+    // The API sends `contract_entitlements`; the field keeps its earlier name so the client still builds.
+    #[serde(rename = "contract_entitlements", alias = "entitlements")]
+    pub entitlements: Vec<ContractEntitlementObject>,
+    // Optional while the deprecated whole-map write calls still decode this collection without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<Box<CursorPaginationMeta>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlement {
-    pub contract_entitlement: Box<ContractEntitlementObject>,
+    // The API sends `contract_entitlement`; the field keeps its earlier name so the client still builds.
+    #[serde(rename = "contract_entitlement", alias = "entitlement")]
+    pub entitlement: Box<ContractEntitlementObject>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
