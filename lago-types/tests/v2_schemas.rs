@@ -5,7 +5,7 @@ use serde_json::Value;
 fn all_openapi_schema_samples_round_trip() {
     let samples: std::collections::BTreeMap<String, Value> =
         serde_json::from_str(include_str!("v2/schema_samples.json")).unwrap();
-    assert_eq!(samples.len(), 241);
+    assert_eq!(samples.len(), 243);
     let parsed: TaxObject =
         serde_json::from_value(samples["TaxObject"].clone()).expect("TaxObject");
     assert_eq!(
@@ -1776,13 +1776,21 @@ fn all_openapi_schema_samples_round_trip() {
         normalize(samples["PlanEntitlementsCollection"].clone()),
         "PlanEntitlementsCollection"
     );
-    let parsed: EntitlementsUpdateInput =
-        serde_json::from_value(samples["EntitlementsUpdateInput"].clone())
-            .expect("EntitlementsUpdateInput");
+    let parsed: EntitlementCreateInput =
+        serde_json::from_value(samples["EntitlementCreateInput"].clone())
+            .expect("EntitlementCreateInput");
     assert_eq!(
         normalize(serde_json::to_value(parsed).unwrap()),
-        normalize(samples["EntitlementsUpdateInput"].clone()),
-        "EntitlementsUpdateInput"
+        normalize(samples["EntitlementCreateInput"].clone()),
+        "EntitlementCreateInput"
+    );
+    let parsed: PlanEntitlementValueInput =
+        serde_json::from_value(samples["PlanEntitlementValueInput"].clone())
+            .expect("PlanEntitlementValueInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["PlanEntitlementValueInput"].clone()),
+        "PlanEntitlementValueInput"
     );
     let parsed: PlanEntitlement =
         serde_json::from_value(samples["PlanEntitlement"].clone()).expect("PlanEntitlement");
@@ -1822,6 +1830,14 @@ fn all_openapi_schema_samples_round_trip() {
         normalize(serde_json::to_value(parsed).unwrap()),
         normalize(samples["ContractEntitlement"].clone()),
         "ContractEntitlement"
+    );
+    let parsed: ContractEntitlementValueInput =
+        serde_json::from_value(samples["ContractEntitlementValueInput"].clone())
+            .expect("ContractEntitlementValueInput");
+    assert_eq!(
+        normalize(serde_json::to_value(parsed).unwrap()),
+        normalize(samples["ContractEntitlementValueInput"].clone()),
+        "ContractEntitlementValueInput"
     );
 }
 

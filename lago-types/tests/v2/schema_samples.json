@@ -2301,14 +2301,25 @@
     "deleted_at": null
   },
   "PlanEntitlementsCollection": {
-    "plan_entitlements": []
-  },
-  "EntitlementsUpdateInput": {
-    "entitlements": {
-      "analytics": {
-        "seats": 10
-      }
+    "plan_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
     }
+  },
+  "EntitlementCreateInput": {
+    "entitlement": {
+      "feature_code": "sso",
+      "values": [
+        {
+          "privilege_code": "provider",
+          "value": "okta"
+        }
+      ]
+    }
+  },
+  "PlanEntitlementValueInput": {
+    "value": 10
   },
   "PlanEntitlement": {
     "plan_entitlement": {
@@ -2334,14 +2345,21 @@
     "values": []
   },
   "ContractEntitlementsCollection": {
-    "entitlements": []
+    "contract_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
   },
   "ContractEntitlement": {
-    "entitlement": {
+    "contract_entitlement": {
       "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "feature_code": "analytics",
       "source": "plan",
       "values": []
     }
+  },
+  "ContractEntitlementValueInput": {
+    "value": null
   }
 }

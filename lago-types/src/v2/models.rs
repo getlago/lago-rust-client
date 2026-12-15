@@ -6874,22 +6874,53 @@ pub struct PlanEntitlementObject {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PlanEntitlementsCollection {
     pub plan_entitlements: Vec<PlanEntitlementObject>,
+    pub meta: Box<CursorPaginationMeta>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct EntitlementsUpdateInput {
-    pub entitlements:
-        BTreeMap<String, BTreeMap<String, EntitlementsUpdateInputEntitlementsValueValue>>,
+pub struct EntitlementCreateInput {
+    pub entitlement: EntitlementCreateInputEntitlement,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementCreateInputEntitlement {
+    pub feature_code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub values: Optional<Vec<EntitlementCreateInputEntitlementValuesItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementCreateInputEntitlementValuesItem {
+    pub privilege_code: String,
+    pub value: EntitlementCreateInputEntitlementValuesItemValue,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum EntitlementsUpdateInputEntitlementsValueValue {
+pub enum EntitlementCreateInputEntitlementValuesItemValue {
     Variant1(String),
     Variant2(i64),
     Variant3(bool),
 }
-impl Default for EntitlementsUpdateInputEntitlementsValueValue {
+impl Default for EntitlementCreateInputEntitlementValuesItemValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlementValueInput {
+    pub value: PlanEntitlementValueInputValue,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PlanEntitlementValueInputValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for PlanEntitlementValueInputValue {
     fn default() -> Self {
         Self::Variant1(Default::default())
     }
@@ -6976,12 +7007,31 @@ pub enum ContractEntitlementObjectSource {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlementsCollection {
-    pub entitlements: Vec<ContractEntitlementObject>,
+    pub contract_entitlements: Vec<ContractEntitlementObject>,
+    pub meta: Box<CursorPaginationMeta>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlement {
-    pub entitlement: Box<ContractEntitlementObject>,
+    pub contract_entitlement: Box<ContractEntitlementObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlementValueInput {
+    pub value: Option<ContractEntitlementValueInputValue>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ContractEntitlementValueInputValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for ContractEntitlementValueInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
 }
 
 impl std::fmt::Debug for WebhookEndpointSigningKeyObject {
