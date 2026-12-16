@@ -149,6 +149,7 @@ pub enum CustomerIntegrationType {
     Anrok,
     Avalara,
     Xero,
+    Quickbooks,
     Hubspot,
     Salesforce,
     /// A type added to the API after this version of the client, kept as sent.
@@ -182,6 +183,7 @@ mod tests {
             "anrok",
             "avalara",
             "xero",
+            "quickbooks",
             "hubspot",
             "salesforce",
         ] {
@@ -196,15 +198,15 @@ mod tests {
 
     #[test]
     fn deserializes_an_unknown_integration_type() {
-        let json = integration_json("quickbooks", r#""sync_with_provider": true,"#);
+        let json = integration_json("freshbooks", r#""sync_with_provider": true,"#);
         let integration: CustomerIntegration = serde_json::from_str(&json).unwrap();
         assert!(matches!(
             &integration.integration_type,
-            CustomerIntegrationType::Unknown(value) if value == "quickbooks"
+            CustomerIntegrationType::Unknown(value) if value == "freshbooks"
         ));
         assert_eq!(
             serde_json::to_value(&integration.integration_type).unwrap(),
-            "quickbooks"
+            "freshbooks"
         );
     }
 
@@ -285,6 +287,7 @@ mod tests {
         for (value, expected) in [
             ("avalara", CustomerIntegrationType::Avalara),
             ("xero", CustomerIntegrationType::Xero),
+            ("quickbooks", CustomerIntegrationType::Quickbooks),
             ("hubspot", CustomerIntegrationType::Hubspot),
             ("salesforce", CustomerIntegrationType::Salesforce),
         ] {
