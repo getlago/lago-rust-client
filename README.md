@@ -365,6 +365,9 @@ cargo test
 
 # Run tests with output
 cargo test -- --nocapture
+
+# Run the HTTPS smoke tests (requires network access)
+cargo test -p lago-client --test https_smoke -- --ignored
 ```
 
 ### Building
