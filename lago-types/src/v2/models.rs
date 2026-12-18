@@ -6880,8 +6880,61 @@ pub struct PlanEntitlementObject {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PlanEntitlementsCollection {
     pub plan_entitlements: Vec<PlanEntitlementObject>,
+    // Optional while the deprecated whole-map write calls still decode this collection without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<Box<CursorPaginationMeta>>,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementCreateInput {
+    pub entitlement: EntitlementCreateInputEntitlement,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementCreateInputEntitlement {
+    pub feature_code: String,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub values: Optional<Vec<EntitlementCreateInputEntitlementValuesItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct EntitlementCreateInputEntitlementValuesItem {
+    pub privilege_code: String,
+    pub value: EntitlementCreateInputEntitlementValuesItemValue,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EntitlementCreateInputEntitlementValuesItemValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for EntitlementCreateInputEntitlementValuesItemValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PlanEntitlementValueInput {
+    pub value: PlanEntitlementValueInputValue,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PlanEntitlementValueInputValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for PlanEntitlementValueInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
+}
+
+/// Input of the whole-map entitlement routes, which the API no longer serves.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct EntitlementsUpdateInput {
     pub entitlements:
@@ -6982,12 +7035,37 @@ pub enum ContractEntitlementObjectSource {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlementsCollection {
+    // The API sends `contract_entitlements`; the field keeps its earlier name so the client still builds.
+    #[serde(rename = "contract_entitlements", alias = "entitlements")]
     pub entitlements: Vec<ContractEntitlementObject>,
+    // Optional while the deprecated whole-map write calls still decode this collection without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<Box<CursorPaginationMeta>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ContractEntitlement {
+    // The API sends `contract_entitlement`; the field keeps its earlier name so the client still builds.
+    #[serde(rename = "contract_entitlement", alias = "entitlement")]
     pub entitlement: Box<ContractEntitlementObject>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ContractEntitlementValueInput {
+    pub value: Option<ContractEntitlementValueInputValue>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ContractEntitlementValueInputValue {
+    Variant1(String),
+    Variant2(i64),
+    Variant3(bool),
+}
+impl Default for ContractEntitlementValueInputValue {
+    fn default() -> Self {
+        Self::Variant1(Default::default())
+    }
 }
 
 impl std::fmt::Debug for WebhookEndpointSigningKeyObject {
