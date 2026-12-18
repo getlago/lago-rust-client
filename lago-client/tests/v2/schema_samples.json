@@ -2301,14 +2301,25 @@
     "deleted_at": null
   },
   "PlanEntitlementsCollection": {
-    "plan_entitlements": []
-  },
-  "EntitlementsUpdateInput": {
-    "entitlements": {
-      "analytics": {
-        "seats": 10
-      }
+    "plan_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
     }
+  },
+  "EntitlementCreateInput": {
+    "entitlement": {
+      "feature_code": "sso",
+      "values": [
+        {
+          "privilege_code": "provider",
+          "value": "okta"
+        }
+      ]
+    }
+  },
+  "PlanEntitlementValueInput": {
+    "value": 10
   },
   "PlanEntitlement": {
     "plan_entitlement": {
@@ -2334,7 +2345,11 @@
     "values": []
   },
   "ContractEntitlementsCollection": {
-    "contract_entitlements": []
+    "contract_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
   },
   "ContractEntitlement": {
     "contract_entitlement": {
@@ -2343,5 +2358,8 @@
       "source": "plan",
       "values": []
     }
+  },
+  "ContractEntitlementValueInput": {
+    "value": null
   }
 }

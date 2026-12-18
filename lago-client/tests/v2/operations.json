@@ -2943,42 +2943,28 @@
       "query": {}
     },
     {
-      "operation_id": "replacePlanEntitlements",
+      "operation_id": "createPlanEntitlement",
       "http": "POST",
       "path": "/plans/{plan_code}/entitlements",
       "parents": [
         "plan_code"
       ],
       "ids": [],
-      "request_schema": "EntitlementsUpdateInput",
-      "request_root": null,
-      "response_schema": "PlanEntitlementsCollection",
-      "response_root": "plan_entitlements",
-      "query": {}
-    },
-    {
-      "operation_id": "updatePlanEntitlements",
-      "http": "PATCH",
-      "path": "/plans/{plan_code}/entitlements",
-      "parents": [
-        "plan_code"
-      ],
-      "ids": [],
-      "request_schema": "EntitlementsUpdateInput",
-      "request_root": null,
-      "response_schema": "PlanEntitlementsCollection",
-      "response_root": "plan_entitlements",
+      "request_schema": "EntitlementCreateInput",
+      "request_root": "entitlement",
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
       "operation_id": "findPlanEntitlement",
       "http": "GET",
-      "path": "/plans/{plan_code}/entitlements/{code}",
+      "path": "/plans/{plan_code}/entitlements/{feature_code}",
       "parents": [
         "plan_code"
       ],
       "ids": [
-        "code"
+        "feature_code"
       ],
       "request_schema": null,
       "request_root": null,
@@ -2989,12 +2975,12 @@
     {
       "operation_id": "destroyPlanEntitlement",
       "http": "DELETE",
-      "path": "/plans/{plan_code}/entitlements/{code}",
+      "path": "/plans/{plan_code}/entitlements/{feature_code}",
       "parents": [
         "plan_code"
       ],
       "ids": [
-        "code"
+        "feature_code"
       ],
       "request_schema": null,
       "request_root": null,
@@ -3003,14 +2989,48 @@
       "query": {}
     },
     {
-      "operation_id": "destroyPlanEntitlementPrivilege",
-      "http": "DELETE",
-      "path": "/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}",
+      "operation_id": "updatePlanEntitlementValue",
+      "http": "PUT",
+      "path": "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
       "parents": [
         "plan_code"
       ],
       "ids": [
-        "code",
+        "feature_code",
+        "privilege_code"
+      ],
+      "request_schema": "PlanEntitlementValueInput",
+      "request_root": null,
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
+      "query": {}
+    },
+    {
+      "operation_id": "patchPlanEntitlementValue",
+      "http": "PATCH",
+      "path": "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "feature_code",
+        "privilege_code"
+      ],
+      "request_schema": "PlanEntitlementValueInput",
+      "request_root": null,
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyPlanEntitlementValue",
+      "http": "DELETE",
+      "path": "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "feature_code",
         "privilege_code"
       ],
       "request_schema": null,
@@ -3036,30 +3056,30 @@
       }
     },
     {
-      "operation_id": "updateContractEntitlements",
-      "http": "PATCH",
+      "operation_id": "createContractEntitlement",
+      "http": "POST",
       "path": "/contracts/{contract_external_id}/entitlements",
       "parents": [
         "contract_external_id"
       ],
       "ids": [],
-      "request_schema": "EntitlementsUpdateInput",
-      "request_root": null,
-      "response_schema": "ContractEntitlementsCollection",
-      "response_root": "contract_entitlements",
+      "request_schema": "EntitlementCreateInput",
+      "request_root": "entitlement",
+      "response_schema": "ContractEntitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
     },
     {
-      "operation_id": "destroyContractEntitlement",
-      "http": "DELETE",
-      "path": "/contracts/{contract_external_id}/entitlements/{code}",
+      "operation_id": "findContractEntitlement",
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/entitlements/{feature_code}",
       "parents": [
         "contract_external_id"
       ],
       "ids": [
-        "code"
+        "feature_code"
       ],
       "request_schema": null,
       "request_root": null,
@@ -3070,14 +3090,70 @@
       }
     },
     {
-      "operation_id": "destroyContractEntitlementPrivilege",
+      "operation_id": "destroyContractEntitlement",
       "http": "DELETE",
-      "path": "/contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}",
+      "path": "/contracts/{contract_external_id}/entitlements/{feature_code}",
       "parents": [
         "contract_external_id"
       ],
       "ids": [
-        "code",
+        "feature_code"
+      ],
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractEntitlement",
+      "response_root": "contract_entitlement",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "updateContractEntitlementValue",
+      "http": "PUT",
+      "path": "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "feature_code",
+        "privilege_code"
+      ],
+      "request_schema": "ContractEntitlementValueInput",
+      "request_root": null,
+      "response_schema": "ContractEntitlement",
+      "response_root": "contract_entitlement",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "patchContractEntitlementValue",
+      "http": "PATCH",
+      "path": "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "feature_code",
+        "privilege_code"
+      ],
+      "request_schema": "ContractEntitlementValueInput",
+      "request_root": null,
+      "response_schema": "ContractEntitlement",
+      "response_root": "contract_entitlement",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "destroyContractEntitlementValue",
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "feature_code",
         "privilege_code"
       ],
       "request_schema": null,
