@@ -382,3 +382,95 @@ async fn get_requests_still_retry_transient_server_errors() {
     ));
     mock.assert_async().await;
 }
+
+#[tokio::test]
+async fn entitlement_lists_send_cursor_parameters_and_decode_the_page() {
+    let mut server = mockito::Server::new_async().await;
+    let query: Query = serde_json::from_value(json!({
+        "limit": "1",
+        "after": "cursor-1",
+        "include_total_count": "true"
+    }))
+    .unwrap();
+    let plan_mock = server
+        .mock("GET", "/api/v2/plans/standard/entitlements")
+        .match_query(Matcher::AllOf(vec![
+            Matcher::UrlEncoded("limit".into(), "1".into()),
+            Matcher::UrlEncoded("after".into(), "cursor-1".into()),
+            Matcher::UrlEncoded("include_total_count".into(), "true".into()),
+        ]))
+        .with_status(200)
+        .with_body(
+            json!({
+                "plan_entitlements": [],
+                "meta": {"next_cursor": "cursor-2", "prev_cursor": "cursor-0", "total_count": 3}
+            })
+            .to_string(),
+        )
+        .create_async()
+        .await;
+    let contract_mock = server
+        .mock("GET", "/api/v2/contracts/contract-1/entitlements")
+        .match_query(Matcher::UrlEncoded("before".into(), "cursor-2".into()))
+        .with_status(200)
+        .with_body(include_str!("v2/responses/contract_entitlements.json"))
+        .create_async()
+        .await;
+    let client = Client::new(configuration(&server.url()));
+
+    let plan_page = client
+        .plan_entitlements("standard")
+        .get_all(Some(&query))
+        .await
+        .unwrap();
+    let meta = plan_page.meta.unwrap();
+    assert_eq!(meta.next_cursor.as_deref(), Some("cursor-2"));
+    assert_eq!(meta.prev_cursor.as_deref(), Some("cursor-0"));
+    assert_eq!(meta.total_count, Optional::Value(3));
+
+    let before: Query = serde_json::from_value(json!({"before": "cursor-2"})).unwrap();
+    let contract_page = client
+        .contract_entitlements("contract-1")
+        .get_all(Some(&before))
+        .await
+        .unwrap();
+    assert_eq!(contract_page.entitlements.len(), 1);
+    assert_eq!(contract_page.entitlements[0].feature_code, "analytics");
+    assert_eq!(
+        contract_page.meta.unwrap().next_cursor.as_deref(),
+        Some("cursor-next")
+    );
+    plan_mock.assert_async().await;
+    contract_mock.assert_async().await;
+}
+
+#[tokio::test]
+async fn entitlement_lists_return_pagination_errors() {
+    let mut server = mockito::Server::new_async().await;
+    let body = json!({
+        "code": "invalid_pagination_parameter",
+        "details": [{"code": "not_a_boolean", "field": "include_total_count", "meta": {}}]
+    })
+    .to_string();
+    let mock = server
+        .mock("GET", "/api/v2/contracts/contract-1/entitlements")
+        .match_query(Matcher::Any)
+        .with_status(400)
+        .with_body(&body)
+        .create_async()
+        .await;
+    let query: Query = serde_json::from_value(json!({"include_total_count": "yes"})).unwrap();
+    let error = Client::new(configuration(&server.url()))
+        .contract_entitlements("contract-1")
+        .get_all(Some(&query))
+        .await
+        .unwrap_err();
+    let Error::Api(response) = error else {
+        panic!("expected API error")
+    };
+    assert_eq!(response.status, 400);
+    let error = response.error.unwrap();
+    assert_eq!(error.code, "invalid_pagination_parameter");
+    assert_eq!(error.details[0].field, "include_total_count");
+    mock.assert_async().await;
+}

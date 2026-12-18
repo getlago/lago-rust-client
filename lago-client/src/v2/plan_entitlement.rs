@@ -1,4 +1,5 @@
-// Operations from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3.
+// Operations from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3, resynced with the
+// entitlement routes of the current spec.
 use super::{Client, Query};
 use lago_types::v2::{error::Result, models};
 
@@ -8,6 +9,9 @@ pub struct PlanEntitlement<'a> {
 }
 impl PlanEntitlement<'_> {
     /// Calls GET /plans/{plan_code}/entitlements.
+    ///
+    /// Returns one page. Pass `limit`, `after`, `before` or `include_total_count` in `options`
+    /// and follow `meta.next_cursor` to read the whole list.
     pub async fn get_all(
         &self,
         options: Option<&Query>,
@@ -24,55 +28,41 @@ impl PlanEntitlement<'_> {
     }
 
     /// Calls POST /plans/{plan_code}/entitlements.
-    pub async fn replace(
+    ///
+    /// Grants one feature with the values of its privileges.
+    pub async fn create(
         &self,
-        input: &models::EntitlementsUpdateInput,
+        input: &models::EntitlementCreateInputEntitlement,
         options: Option<&Query>,
-    ) -> Result<Vec<models::PlanEntitlementObject>> {
-        let response: models::PlanEntitlementsCollection = self
+    ) -> Result<models::PlanEntitlementObject> {
+        let response: models::PlanEntitlement = self
             .client
             .request(
                 "POST",
                 "/plans/{plan_code}/entitlements",
                 &[("plan_code", self.plan_code.as_str())],
                 options,
-                Some(serde_json::to_value(input)?),
+                Some(super::body("entitlement", input)?),
             )
             .await?;
-        Ok(response.plan_entitlements)
+        Ok(*response.plan_entitlement)
     }
 
-    /// Calls PATCH /plans/{plan_code}/entitlements.
-    pub async fn update(
-        &self,
-        input: &models::EntitlementsUpdateInput,
-        options: Option<&Query>,
-    ) -> Result<Vec<models::PlanEntitlementObject>> {
-        let response: models::PlanEntitlementsCollection = self
-            .client
-            .request(
-                "PATCH",
-                "/plans/{plan_code}/entitlements",
-                &[("plan_code", self.plan_code.as_str())],
-                options,
-                Some(serde_json::to_value(input)?),
-            )
-            .await?;
-        Ok(response.plan_entitlements)
-    }
-
-    /// Calls GET /plans/{plan_code}/entitlements/{code}.
+    /// Calls GET /plans/{plan_code}/entitlements/{feature_code}.
     pub async fn get(
         &self,
-        code: &str,
+        feature_code: &str,
         options: Option<&Query>,
     ) -> Result<models::PlanEntitlementObject> {
         let response: models::PlanEntitlement = self
             .client
             .request(
                 "GET",
-                "/plans/{plan_code}/entitlements/{code}",
-                &[("plan_code", self.plan_code.as_str()), ("code", code)],
+                "/plans/{plan_code}/entitlements/{feature_code}",
+                &[
+                    ("plan_code", self.plan_code.as_str()),
+                    ("feature_code", feature_code),
+                ],
                 options,
                 None,
             )
@@ -80,18 +70,21 @@ impl PlanEntitlement<'_> {
         Ok(*response.plan_entitlement)
     }
 
-    /// Calls DELETE /plans/{plan_code}/entitlements/{code}.
+    /// Calls DELETE /plans/{plan_code}/entitlements/{feature_code}.
     pub async fn delete(
         &self,
-        code: &str,
+        feature_code: &str,
         options: Option<&Query>,
     ) -> Result<models::PlanEntitlementObject> {
         let response: models::PlanEntitlement = self
             .client
             .request(
                 "DELETE",
-                "/plans/{plan_code}/entitlements/{code}",
-                &[("plan_code", self.plan_code.as_str()), ("code", code)],
+                "/plans/{plan_code}/entitlements/{feature_code}",
+                &[
+                    ("plan_code", self.plan_code.as_str()),
+                    ("feature_code", feature_code),
+                ],
                 options,
                 None,
             )
@@ -99,10 +92,60 @@ impl PlanEntitlement<'_> {
         Ok(*response.plan_entitlement)
     }
 
-    /// Calls DELETE /plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}.
-    pub async fn delete_privilege(
+    /// Calls PUT /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+    pub async fn update_value(
         &self,
-        code: &str,
+        input: &models::PlanEntitlementValueInput,
+        feature_code: &str,
+        privilege_code: &str,
+        options: Option<&Query>,
+    ) -> Result<models::PlanEntitlementObject> {
+        let response: models::PlanEntitlement = self
+            .client
+            .request(
+                "PUT",
+                "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+                &[
+                    ("plan_code", self.plan_code.as_str()),
+                    ("feature_code", feature_code),
+                    ("privilege_code", privilege_code),
+                ],
+                options,
+                Some(serde_json::to_value(input)?),
+            )
+            .await?;
+        Ok(*response.plan_entitlement)
+    }
+
+    /// Calls PATCH /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+    pub async fn patch_value(
+        &self,
+        input: &models::PlanEntitlementValueInput,
+        feature_code: &str,
+        privilege_code: &str,
+        options: Option<&Query>,
+    ) -> Result<models::PlanEntitlementObject> {
+        let response: models::PlanEntitlement = self
+            .client
+            .request(
+                "PATCH",
+                "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+                &[
+                    ("plan_code", self.plan_code.as_str()),
+                    ("feature_code", feature_code),
+                    ("privilege_code", privilege_code),
+                ],
+                options,
+                Some(serde_json::to_value(input)?),
+            )
+            .await?;
+        Ok(*response.plan_entitlement)
+    }
+
+    /// Calls DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+    pub async fn delete_value(
+        &self,
+        feature_code: &str,
         privilege_code: &str,
         options: Option<&Query>,
     ) -> Result<models::PlanEntitlementObject> {
@@ -110,10 +153,10 @@ impl PlanEntitlement<'_> {
             .client
             .request(
                 "DELETE",
-                "/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}",
+                "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
                 &[
                     ("plan_code", self.plan_code.as_str()),
-                    ("code", code),
+                    ("feature_code", feature_code),
                     ("privilege_code", privilege_code),
                 ],
                 options,

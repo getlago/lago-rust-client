@@ -20,7 +20,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
     let samples: Value = serde_json::from_str(include_str!("v2/schema_samples.json")).unwrap();
     assert_eq!(contracts["openapi_revision"], OPENAPI_REVISION);
     let operations = contracts["operations"].as_array().unwrap();
-    assert_eq!(operations.len(), 210);
+    assert_eq!(operations.len(), 214);
     for operation in operations {
         let id = operation["operation_id"].as_str().unwrap();
         let mut path = operation["path"].as_str().unwrap().to_string();
@@ -1899,23 +1899,13 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .unwrap(),
             )
             .unwrap(),
-            "replacePlanEntitlements" => {
-                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
+            "createPlanEntitlement" => {
+                let input: models::EntitlementCreateInputEntitlement =
+                    serde_json::from_value(input).unwrap();
                 serde_json::to_value(
                     client
                         .plan_entitlements("plan_code-123")
-                        .replace(&input, Some(&query))
-                        .await
-                        .unwrap(),
-                )
-                .unwrap()
-            }
-            "updatePlanEntitlements" => {
-                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
-                serde_json::to_value(
-                    client
-                        .plan_entitlements("plan_code-123")
-                        .update(&input, Some(&query))
+                        .create(&input, Some(&query))
                         .await
                         .unwrap(),
                 )
@@ -1924,7 +1914,7 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
             "findPlanEntitlement" => serde_json::to_value(
                 client
                     .plan_entitlements("plan_code-123")
-                    .get("code-123", Some(&query))
+                    .get("feature_code-123", Some(&query))
                     .await
                     .unwrap(),
             )
@@ -1932,15 +1922,49 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
             "destroyPlanEntitlement" => serde_json::to_value(
                 client
                     .plan_entitlements("plan_code-123")
-                    .delete("code-123", Some(&query))
+                    .delete("feature_code-123", Some(&query))
                     .await
                     .unwrap(),
             )
             .unwrap(),
-            "destroyPlanEntitlementPrivilege" => serde_json::to_value(
+            "updatePlanEntitlementValue" => {
+                let input: models::PlanEntitlementValueInput =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_entitlements("plan_code-123")
+                        .update_value(
+                            &input,
+                            "feature_code-123",
+                            "privilege_code-123",
+                            Some(&query),
+                        )
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchPlanEntitlementValue" => {
+                let input: models::PlanEntitlementValueInput =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .plan_entitlements("plan_code-123")
+                        .patch_value(
+                            &input,
+                            "feature_code-123",
+                            "privilege_code-123",
+                            Some(&query),
+                        )
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyPlanEntitlementValue" => serde_json::to_value(
                 client
                     .plan_entitlements("plan_code-123")
-                    .delete_privilege("code-123", "privilege_code-123", Some(&query))
+                    .delete_value("feature_code-123", "privilege_code-123", Some(&query))
                     .await
                     .unwrap(),
             )
@@ -1953,29 +1977,72 @@ async fn all_documented_operations_send_and_decode_the_http_contract() {
                     .unwrap(),
             )
             .unwrap(),
-            "updateContractEntitlements" => {
-                let input: models::EntitlementsUpdateInput = serde_json::from_value(input).unwrap();
+            "createContractEntitlement" => {
+                let input: models::EntitlementCreateInputEntitlement =
+                    serde_json::from_value(input).unwrap();
                 serde_json::to_value(
                     client
                         .contract_entitlements("contract_external_id-123")
-                        .update(&input, Some(&query))
+                        .create(&input, Some(&query))
                         .await
                         .unwrap(),
                 )
                 .unwrap()
             }
-            "destroyContractEntitlement" => serde_json::to_value(
+            "findContractEntitlement" => serde_json::to_value(
                 client
                     .contract_entitlements("contract_external_id-123")
-                    .delete("code-123", Some(&query))
+                    .get("feature_code-123", Some(&query))
                     .await
                     .unwrap(),
             )
             .unwrap(),
-            "destroyContractEntitlementPrivilege" => serde_json::to_value(
+            "destroyContractEntitlement" => serde_json::to_value(
                 client
                     .contract_entitlements("contract_external_id-123")
-                    .delete_privilege("code-123", "privilege_code-123", Some(&query))
+                    .delete("feature_code-123", Some(&query))
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+            "updateContractEntitlementValue" => {
+                let input: models::ContractEntitlementValueInput =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_entitlements("contract_external_id-123")
+                        .update_value(
+                            &input,
+                            "feature_code-123",
+                            "privilege_code-123",
+                            Some(&query),
+                        )
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "patchContractEntitlementValue" => {
+                let input: models::ContractEntitlementValueInput =
+                    serde_json::from_value(input).unwrap();
+                serde_json::to_value(
+                    client
+                        .contract_entitlements("contract_external_id-123")
+                        .patch_value(
+                            &input,
+                            "feature_code-123",
+                            "privilege_code-123",
+                            Some(&query),
+                        )
+                        .await
+                        .unwrap(),
+                )
+                .unwrap()
+            }
+            "destroyContractEntitlementValue" => serde_json::to_value(
+                client
+                    .contract_entitlements("contract_external_id-123")
+                    .delete_value("feature_code-123", "privilege_code-123", Some(&query))
                     .await
                     .unwrap(),
             )

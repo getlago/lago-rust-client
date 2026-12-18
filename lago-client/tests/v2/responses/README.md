@@ -10,6 +10,8 @@ All identifiers and values are fake.
   `RateCardUsageSegmentSerializer`, with two price segments.
 - `webhook_endpoints.json`: `WebhookEndpointSerializer`, with JWT and HMAC endpoints
   and entitlement events.
+- `contract_entitlements.json`: the contract entitlement list, with its `contract_entitlements`
+  key and cursor `meta`, as in the lago-openapi example.
 - `credit_purchase_invoice.json`: `InvoiceSerializer` and `FeeSerializer`, with a
   wallet credit purchase fee.
 
