@@ -1,13 +1,16 @@
-# Release notes for 0.1.27
+# Release notes for 0.1.28
 
-This release accepts `quickbooks` as an integration customer type, in the v2
-customer requests and in the v1 `CustomerIntegrationType` enum. It also includes
-the other v1 changes merged since 0.1.26: presentation group keys on charges and
-presentation breakdowns on customer usage. Existing `0.1` dependency requirements
-can select this release on update.
+This release adds the v2 entitlement pagination and value types. The plan and
+contract entitlement collections have an optional cursor `meta`, and
+`lago_types::v2` has the create and value input types of the current v2
+entitlement routes. The contract entitlement list and object read the
+`contract_entitlements` and `contract_entitlement` keys that the API sends, and
+still accept the earlier keys.
 
-The v1 changes can require source updates:
+Existing fields and types are kept. `PlanEntitlementsCollection` and
+`ContractEntitlementsCollection` have a new `meta` field: a struct literal of
+either type needs it, or `..Default::default()`. The contract entitlement types
+now write the `contract_entitlements` and `contract_entitlement` keys.
+Existing `0.1` dependency requirements can select this release on update.
 
-- `CustomerIntegrationType` has a `Quickbooks` variant. A match on
-  `Unknown("quickbooks")` no longer applies.
-- Public structs have additional fields. Update struct literals as needed.
+No crate is published by this PR.
