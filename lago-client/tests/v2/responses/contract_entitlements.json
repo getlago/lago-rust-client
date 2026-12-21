@@ -1,0 +1,21 @@
+{
+   "contract_entitlements" : [
+      {
+         "feature_code" : "analytics",
+         "lago_contract_id" : "1a901a90-1a90-1a90-1a90-1a901a901a90",
+         "source" : "plan",
+         "values" : [
+            {
+               "plan_value" : 10,
+               "privilege_code" : "seats",
+               "source" : "contract",
+               "value" : 20
+            }
+         ]
+      }
+   ],
+   "meta" : {
+      "next_cursor" : "cursor-next",
+      "prev_cursor" : null
+   }
+}
